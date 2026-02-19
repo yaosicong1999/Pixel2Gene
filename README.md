@@ -115,8 +115,6 @@ Xenium data require explicit registration between morphology/DAPI images and H&E
 
 ## ⚙️ Setup
 
-## ⚙️ Setup
-
 First, clone the repository:
 ```bash
 git clone https://github.com/yaosicong1999/Pixel2Gene.git
