@@ -172,3 +172,7 @@ python plot_truth.py --pref=${pref} --output=${output} --mask=${mask}  --overlay
 python plot_imputed.py --pref=${pref} --output=${output} --n_top=100  --mask=${mask} --overlay
 python plot_imputed.py --pref=${pref} --output=${output} --mask=${mask} --overlay
 ```
+
+## Code of the revised manuscript
+
+The pipeline and the analyses of the revised manuscript are in `scripts/`; see [scripts/README.md](scripts/README.md).

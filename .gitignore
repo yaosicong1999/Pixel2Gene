@@ -1,2 +1,10 @@
 .idea/
 *.iml
+
+# local revision work: data, figures and staging, never committed
+revision1/
+revision2/
+.claude/
+__pycache__/
+*.pyc
+.DS_Store

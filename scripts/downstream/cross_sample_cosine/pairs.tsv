@@ -1,0 +1,11 @@
+# label           target                 run (relative to target)            source              platform
+VHD_CRC-P1        visiumhd/CRC-P1        cross_sample/from_visiumhd-CRC-P2   visiumhd/CRC-P2     VisiumHD
+VHD_CRC-P5        visiumhd/CRC-P5        cross_sample/from_visiumhd-CRC-P2   visiumhd/CRC-P2     VisiumHD
+Xenium_CRC-P1     xenium/CRC-P1          cross_sample/from_xenium-CRC-P2     xenium/CRC-P2       Xenium
+Xenium_CRC-P5     xenium/CRC-P5          cross_sample/from_xenium-CRC-P2     xenium/CRC-P2       Xenium
+Xenium_BRCA-S1R2  xenium/BRCA-S1R2       cross_sample/from_xenium-BRCA-S1R1  xenium/BRCA-S1R1    Xenium
+Xenium_BRCA-S2    xenium/BRCA-S2         cross_sample/from_xenium-BRCA-S1R1  xenium/BRCA-S1R1    Xenium
+LUAD_P17          xenium/LUAD_P17_full   cross_sample/from_LUAD_P11          xenium/LUAD_P11     Xenium5K
+LUAD_P19          xenium/LUAD_P19_full   cross_sample/from_LUAD_P11          xenium/LUAD_P11     Xenium5K
+LUAD_P21          xenium/LUAD_P21_full   cross_sample/from_LUAD_P11          xenium/LUAD_P11     Xenium5K
+LUAD_P24          xenium/LUAD_P24_full   cross_sample/from_LUAD_P11          xenium/LUAD_P11     Xenium5K
