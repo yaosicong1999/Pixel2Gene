@@ -1,178 +1,71 @@
 # Pixel2Gene unites enhancement and inference in spatial transcriptomics from histology
-Pixel2Gene is a deep learning framework that enhances existing spatial gene expression measurements at single-cell resolution while inferring expression de novo in uncharacterized regions, leveraging co-registered histology images to enable comprehensive, histology-guided spatial profiling.
 
-## 📂 Required Input Files
+Pixel2Gene is a deep learning framework that enhances existing spatial gene expression measurements at single-cell
+resolution while inferring expression de novo in uncharacterized regions, leveraging co-registered histology images
+to enable comprehensive, histology-guided spatial profiling.
 
-In order to apply the Pixel2Gene platform, you will need the following files:
+The code is in [`scripts/`](scripts/); [`scripts/README.md`](scripts/README.md) describes the environment, the
+layout and where each analysis of the manuscript is. Release `v2.0` is the version of the revised manuscript;
+tag `r1-submission` is the version of the original submission.
 
-### **Training Folder** (prefix: `${train_pref}`)
+## Install
 
-1. `${train_pref}cnts.tsv` or `${train_pref}cnts.parquet`  
-   Gene expression matrix with genes as columns and bins/cells as rows.
-2. `${train_pref}locs-raw.tsv` or `${train_pref}locs-raw.parquet`  
-   Spatial coordinates of bins/cells in the original H&E pixel space after registration, with columns `x` and `y`.
-3. `${train_pref}he-raw.jpg` or `${`train_pref}he-raw.tif`  
-   Original H&E image.
-4. `${train_pref}radius-raw.txt`  
-   Single value specifying the physical diameter (in microns) of each bin or cell.
-5. `${train_pref}pixel-size-raw.txt`  
-   Microns per pixel in the original H&E image.
-6. `${train_pref}pixel-size.txt`  
-   Desired microns per pixel after rescaling (applied consistently to both image and coordinates).  
-   Default: `0.5` (i.e., 1 pixel ≈ 0.5 µm)
+Linux (x86_64) with an NVIDIA GPU (CUDA 12.4). The environment is installed from a lock file, without solving:
 
----
-
-### **Testing Folder** (prefix: `${test_pref}`)
-
-1. `${test_pref}he-raw.jpg` or `${test_pref}he-raw.tif`  
-   Original H&E image.
-2. `${test_pref}radius-raw.txt`  
-   Physical diameter (in microns) of each bin or cell.
-3. `${test_pref}pixel-size-raw.txt`  
-   Microns per pixel in the original H&E image.
-4. `${test_pref}pixel-size.txt`  
-   Desired microns per pixel after rescaling (default: `0.5`).
-
----
-
-## ⚠️ Generating Input Files for Visium HD and Xenium Data
-
-This section describes how to generate Pixel2Gene-compatible inputs from Visium HD and Xenium datasets.
-
----
-
-### Visium HD
-
-1. Prepare the following files:
-   - Binned Visium HD outputs stored in `binned_outputs/`
-   - Raw H&E image stored as `extras/he-raw.btf`  
-     (also supports `.jpg`, `.tif`, `.ome.tif`)
-
-2. Run the formatting script:
-   ```bash
-   python format_visiumHD/format_visiumHD_data.py
-   ```
-   
-3. The final formatted dataset should contain:
-	- `cnts.parquet`
-	- `locs-raw.tsv`
-	- `he-raw.jpg`
-    - `radius-raw.txt`
-	- `pixel-size-raw.txt`
-	- `pixel-size.txt`
-
----
-
-### Xenium
-Xenium data require explicit registration between morphology/DAPI images and H&E.
-1. Prepare anchor point coordinates in `extras/`, for example:
-   - `extras/morphology#2_keypoints.txt`
-   - `extras/he#2_tiff_keypoints.txt`  
-   - also need the pyramid level of anchor point coordinates for both `.ome.tif` images
-2. Provide a morphology image, one of:
-   -	`morphology_mip.ome.tif`
-   -	`morphology.ome.tif`
-   -	`morphology_focus/morphology_focus_0000.ome.tif`
-3. Run the formatting script:
-   ```bash
-   python format_xenium/keypoints_to_homograph.py
-   ```
-   This generates 
-   - `extras/stage_to_morph.txt`
-   - `extras/morphology_to_he.txt`
-4. Prepare the following files:
-    - `extras/he-raw.ome.tif`
-    - `transcripts.parquet` or `transcripts.csv.gz`
-5. Map transcript coordinates into H&E pixel space:
-   ```bash
-   python format_xenium/coord_he_alignment.py
-   ```
-   This generates
-   - `transcript_he_pixel.parquet`
-6. Generate binned transcript:
-   ```bash
-   python format_xenium/bin_superpixel.py
-   ```
-   This generates super-pixel level (16px x 16px, after rescaling to 0.5µm/pixel) binned data 
-   - `transcript_cnts_xxx_inimage.parquet`
-7. Generate format outputs:
-   ```bash
-   python format_xenium/format_xenium_binned_data.py
-   ```
-8. The final formatted dataset should contain:
-	- `cnts.parquet`
-	- `locs-raw.tsv`
-	- `he-raw.jpg`
-    - `radius-raw.txt`
-	- `pixel-size-raw.txt`
-	- `pixel-size.txt`
-
-
-
-
----
-
-## ⚙️ Setup
-
-First, clone the repository:
 ```bash
 git clone https://github.com/yaosicong1999/Pixel2Gene.git
-cd Pixel2Gene
+cd Pixel2Gene/scripts
+bash env/install_pixel2gene.sh          # creates the conda env "pixel2gene" and checks it (core/check_env.py)
 ```
-We recommend installing Pixel2Gene in a dedicated Conda environment. 
-```bash
-conda env create -f environment.core.yml
-conda activate pixel2gene
-bash install_pixel2gene.sh
-```
-Typical installation time is approximately 10–20 minutes on a standard Linux desktop with internet access, depending on network speed and package resolution.
-Then just:
+
+Other platforms and the manual route: `scripts/README.md`, Install. Encoder weights (HIPT, UNI, Virchow2):
+`scripts/weights/README.md`.
+
+## Run on your data
+
+One folder per dataset, with the inputs in `<DATA>/inputs/` (`scripts/demo/README.md`, Step 1):
+
+| file | content |
+|---|---|
+| `cnts.parquet` | raw counts, one row per spot (bin or cell), one column per gene |
+| `he-raw.jpg` + `pixel-size-raw.txt` | H&E image and its µm per pixel (or `he.jpg` already at 0.5 µm/px) |
+| `locs-raw.tsv` | spot centres in pixels of `he-raw.jpg`: spot id, `x`, `y` (or `locs.tsv` for `he.jpg`) |
+| `radius.txt` | spot radius in pixels at 0.5 µm/px; 8 for 8-µm bins and single cells |
+
 ```bash
 cd Pixel2Gene/scripts
-```
-### Tested environments
-Pixel2Gene has been tested on Red Hat Enterprise Linux 9.4 (x86_64) with Python 3.8.19 and PyTorch 2.4.1 (CUDA 12.4). Training and prediction require a CUDA-compatible GPU.
-
----
-
-## 🚀 Usage
-
-1️⃣ Data Preprocessing & Training
-
-Update the variables in `demo_train.sh` (lines 2–17) to match your dataset. Suppose you are on an interactive GPU node, then you can directly use:
-```bash 
-bash demo_train.sh
+python tools/check_run_inputs.py <DATA>/inputs/
+cp demo/config.sh <DATA>/config.sh      # set DATA, ST_TECH + UMI_PERCENTILE (sequencing 30 | imaging 70), CONDA_SH
+CONFIG=<DATA>/config.sh bash run_pixel2gene.sh          # preprocess, train (10 folds), predict, combine on this GPU node
+CONFIG=<DATA>/config.sh bash run_pixel2gene.sh --lsf    # the same as LSF jobs
 ```
 
-**Estimated runtime:**
-For the provided demo configuration (600 training epochs), training typically takes approximately 3 hours on a single high-end GPU (e.g., NVIDIA A100 or equivalent). Runtime may vary depending on dataset size and hardware specifications.
+Outputs and options (encoder, cross-sample prediction, per-location uncertainty): `scripts/demo/README.md`.
 
-2️⃣ Prediction
+### Example data
 
-Update the variables in `demo_predict.sh` (lines 2–18) to match your dataset. Suppose you are on an interactive GPU node, then you can directly use:
+`data/xenium/CRC-P2/` holds a Xenium CRC section in the format of the original submission. To run it:
+
 ```bash
-bash demo_predict.sh
+D=~/pixel2gene_demo/CRC-P2; mkdir -p $D/inputs
+cp data/xenium/CRC-P2/CRC-P2-cnts.parquet        $D/inputs/cnts.parquet
+cp data/xenium/CRC-P2/CRC-P2-he-raw.jpg          $D/inputs/he-raw.jpg
+cp data/xenium/CRC-P2/CRC-P2-locs-raw.tsv        $D/inputs/locs-raw.tsv
+cp data/xenium/CRC-P2/CRC-P2-pixel-size-raw.txt  $D/inputs/pixel-size-raw.txt
+echo 8 > $D/inputs/radius.txt                    # 8-µm bins
 ```
-The predicted gene expression will be saved to ` ${output_predict}/cnts-super/` (as specified in `demo_predict.sh`), with one `.pickle` file per gene.
+Then set `DATA=$D/`, `ST_TECH=imaging` and `UMI_PERCENTILE=70` in the config, as above.
 
-**Estimated runtime:**
-For the provided demo configuration, prediction typically takes approximately 10 minutes on a single high-end GPU (e.g., NVIDIA A100 or equivalent). Runtime may vary depending on dataset size and hardware specifications.
+## Formatting Visium HD and Xenium outputs
 
-3️⃣ Visualization
+`format_visiumHD/` and `format_xenium/` turn Space Ranger and Xenium outputs into `cnts.parquet`, `he-raw.jpg`,
+`locs-raw.tsv` and `pixel-size-raw.txt` (set the data folder at the top of each script):
 
-To visualize predicted or observed gene expression (examples):
-```bash
-pref="../data/xenium/CRC-P2/CRC-P2-" ## change your pref here 
-output="../data/xenium/CRC-P2_self_predict_hipt_raw/filter_he_qc/" ## change your folder contains  ${output_predict}/cnts-super/ here 
-mask=${pref}"mask-small-hs.png" 
+- Visium HD: `python format_visiumHD/format_visiumHD_data.py` (binned outputs in `binned_outputs/`, H&E in `extras/`).
+- Xenium: register the morphology image to the H&E (`format_xenium/keypoints_to_homograph.py`, from anchor points in
+  `extras/`), map the transcripts to H&E pixels (`coord_he_alignment.py`), bin them to 8-µm superpixels
+  (`bin_superpixel.py`) and write the files (`format_xenium_binned_data.py`).
 
-python plot_truth.py --pref=${pref} --output=${output} --overlay
-python plot_truth.py --pref=${pref} --output=${output} --mask=${mask}  --overlay
-python plot_imputed.py --pref=${pref} --output=${output} --n_top=100  --mask=${mask} --overlay
-python plot_imputed.py --pref=${pref} --output=${output} --mask=${mask} --overlay
-```
+## License
 
-## Code of the revised manuscript
-
-The pipeline and the analyses of the revised manuscript are in `scripts/`; see [scripts/README.md](scripts/README.md).
+See [LICENSE](LICENSE).

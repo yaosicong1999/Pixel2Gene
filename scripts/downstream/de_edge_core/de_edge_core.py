@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""LUAD P11 edge-core DE (R1 #2): rerun of the de_key_tests analyses on the RETRAINED prediction.
+"""LUAD P11 edge-core DE: rerun of the de_key_tests analyses on the RETRAINED prediction.
 
 Everything except the enhanced matrix is held fixed and read from the old (read-only) results:
   superpixel set / order      edge_mask_raw.png + core_mask.png (P11_Tumor_detection) x measured barcodes

@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-Residual stripe in Pixel2Gene predictions (quality-filtering ablation, letter R2#3 / R3#7, Supp. Figs 28-29).
+Residual stripe in Pixel2Gene predictions.
 
 The striped data were made in revision 1 by binomial thinning: every bin kept each count with probability
 p_i (0.95 in the high bands, 0.40 in the low bands; extras/hard_stripe_p_i.pickle, one value per bin in the

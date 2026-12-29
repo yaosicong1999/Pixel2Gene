@@ -11,7 +11,7 @@
   glomeruli   revision 1's rules (revision_clause_count_glomeruli.py): closing (radius 1), holes filled, 8-connected components,
               watershed (seeds 8 superpixels apart, distance map smoothed with sigma 2), area >= 100 superpixels (6,400 um2),
               eccentricity <= 0.92. The glomerular cluster is the one that overlaps best (Jaccard) with the published glomeruli.
-              Descriptive only: one section per condition, no P value (letter, R1 #4).
+              Descriptive only: one section per condition, no P value.
 
   cluster    --sample HK3039|HK2844|HLC --root <data_revision2>/ [--hlc <dataset>] --out <figures folder>
   plot       --sample ... --out

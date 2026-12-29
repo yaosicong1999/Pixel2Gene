@@ -1,4 +1,4 @@
-"""Gene-level reliability score (R1 #6) of the current HIPT fold models, recomputed from per-fold predictions.
+"""Gene-level reliability score of the current HIPT fold models, recomputed from per-fold predictions.
 
 Definition: point 2 of reliability.py on branch repro/reliability-outputs (commit fa71331), not merged; the functions
 measured_superpixels, cnts_index, load_counts, oof_index, oof_column, column_pearson, block_sums and gene_scores below

@@ -139,26 +139,3 @@ precision.
 | Optimiser / epochs / batch | Adam / 300 / min(128, ⌊n/16⌋) | identical |
 | Cross-validation | 10-fold, 8 × 8 superpixel spatial blocks | identical |
 
----
-
-## Disclosure paragraph — read before submitting
-
-Two settings differ between the arms in addition to the loss itself, and a
-reviewer comparing the two implementations will find them. Either disclose them
-or re-run one arm with them matched.
-
-1. **Embedding standardisation is applied only in the NB arm.** The MSE arm
-   trains and predicts on unstandardised embeddings (the `normalize` function in
-   `impute_filter_predict.py` is defined but never called).
-2. **Default learning rates differ by a factor of 2–10**, and neither k-fold
-   wrapper passes an explicit `--lr`, so each arm uses its own default.
-
-Suggested wording if the comparison is reported as run:
-
-> The two formulations were additionally trained under their respective default
-> optimisation settings, which differ in learning rate and in whether embeddings
-> were standardised before training; the comparison therefore reflects each
-> formulation as tuned rather than an isolated substitution of the loss function.
-
-If an isolated loss comparison is required instead, apply `normalize_embs_only`
-in the MSE arm and pass a matched `--lr` to both, then re-run.

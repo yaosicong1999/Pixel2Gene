@@ -2,7 +2,7 @@
 
 The glomeruli are those of the Fig. 5 glomeruli panels (fig5_cluster_panels.py): the glomerular cluster is the enhanced
 cluster with the best overlap (Jaccard) with the published glomeruli, split by tree_domains.find_glomeruli (revision 1's rules).
-Descriptive only: one section per condition, so no test and no P value (letter, R1 #4).
+Descriptive only: one section per condition, so no test and no P value.
 Left: area of each glomerulus (box = quartiles, line = median, whiskers = most extreme values within 1.5 IQR of the box,
 dots = all glomeruli, jittered). Right: glomeruli per mm2 of tissue (tissue = superpixels in the tissue mask).
 

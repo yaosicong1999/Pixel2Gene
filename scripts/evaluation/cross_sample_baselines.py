@@ -1,4 +1,4 @@
-"""Cross-sample predictions against trivial baselines (R1 #3, R3 #12/13).
+"""Cross-sample predictions against trivial baselines.
 
 The cross-sample cosine of /project/pixel2gene/data_revision/claude_cosine_across_samples/ (run_all.sh, LSF job 48560524,
 Aug 14 2026) has no reference point. This script scores, for every pair of that run (its datasets.txt: target sample,

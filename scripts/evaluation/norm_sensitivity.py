@@ -1,6 +1,6 @@
 """Normalisation sensitivity of RMSE / MAE / cosine (and of Pearson / Spearman) on the current runs; no new predictions.
 
-The seven normalisations are those of the response letter's analysis (benchmarks/crcp2d_downsampling/evaluation/
+The seven normalisations are those of an earlier analysis (benchmarks/crcp2d_downsampling/evaluation/
 normalisation_compare.py, tag r2-crcp2d-benchmark), applied per gene to the truth vector and to the map vector in the
 same way, with statistics over the scored superpixels:
   N0 raw values      N1 / sum (the evaluator's default)      N2 / max      N3 (x - min) / (max - min)

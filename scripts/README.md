@@ -11,7 +11,7 @@
 | `config/` | `pythonpath.sh`; `run.example.sh` (the config of `run_pixel2gene.sh`) |
 | `tools/` | `check_run_inputs.py`, `collect_run_metrics.py` (compute cost from the logs) |
 | `docs/` | pipeline flow descriptions, methods notes |
-| `ablation/`, `downstream/`, `figures/`, `evaluation/`, `baselines/`, `shared/`, `archive/` | the analyses of the revised manuscript that Reviewer 1 listed, and the modules they import (next section) |
+| `ablation/`, `downstream/`, `figures/`, `evaluation/`, `baselines/`, `shared/`, `archive/` | analyses of the revised manuscript and the modules they import (last section) |
 | `simulation/` | `downsampling.py` (downsampling benchmark) |
 
 Scripts in `core/` import only from their own folder; the wrappers call them by name from there (`cd core/`). Other
@@ -22,7 +22,7 @@ scripts also import modules of `core/` and `shared/`: their launchers source `co
 
 The revision analyses run in the conda env `pixel2gene` (linux-64, Python 3.8.19, PyTorch 2.4.1, CUDA 12.4): reproducible on one machine with this environment; BLAS = OpenBLAS 0.3.20, threads = 96 (OpenMP 48 in steps that import PyTorch). The same machine, this environment and `core/repro_config.sh` give identical outputs. Variability across BLAS libraries, thread counts or hosts is not covered.
 
-Preprocessing: `demo/preprocess.sh` is the standard pipeline (exp1 logic, `docs/preprocessing_flow.md`); `core/preprocess_pipeline.sh` runs it in place on a prefix. `figures/archive/main_figs/fig2/preprocess_pipeline_fig2.sh` is the Fig. 2 configuration, kept for the record (`docs/preprocessing_flow_fig2.md`).
+Preprocessing: `demo/preprocess.sh` is the standard pipeline (`docs/preprocessing_flow.md`); `core/preprocess_pipeline.sh` runs it in place on a prefix. `figures/archive/main_figs/fig2/preprocess_pipeline_fig2.sh` is the Fig. 2 configuration, kept for the record (`docs/preprocessing_flow_fig2.md`).
 
 ### Install
 
@@ -112,7 +112,6 @@ The effective pools of every step are logged in the `threads` column of `preproc
 
 - Results can change if these counts are lowered (or changed at all). The OpenMP clustering loops split their floating-point sums by thread.
 - On a machine with fewer cores, the pipeline still runs correctly, only slower. But identical results are guaranteed only on the reference machine, because a library can cap a pool at the hardware it finds. Compare the logged `threads` column with the reference run's.
-- With these settings, `preprocess_pipeline_fig2.sh` reproduces the paper's training mask and fold masks on transgene2. The standard pipeline (`preprocess_pipeline.sh`, exp1 logic) is not meant to match Fig. 2.
 
 **Gene lists.** For the paper datasets, use the deposited gene lists too. With numpy 1.25 or later on a CPU with AVX-512, `select_genes_heg.py` puts the same genes in the top 300 and top 1000 but orders genes with tied totals differently.
 
@@ -127,8 +126,8 @@ model is one registry entry.
 | encoder | features per superpixel | weights | when to use |
 |---|---|---|---|
 | `hipt` (default) | 192 ViT-4K + 384 ViT-256 tokens + 3 RGB = 579 | `weights/hipt/` (public HIPT DINO weights) | the paper's model; its output is byte-identical to the paper embeddings |
-| `uni` | patch token 1024 + tile CLS 1024 + RGB 3 = 2051 | UNI v1, **gated**: request access at huggingface.co/MahmoodLab/UNI, download `pytorch_model.bin` into `weights/uni/` (or pass `--ckpt_dir`) | encoder comparison (R1 #7) |
-| `virchow2` | patch token 1280 + tile CLS 1280 + RGB 3 = 2563 | paige-ai/Virchow2, **gated** (CC-BY-NC-ND 4.0): request access, `huggingface-cli login`, download `config.json` and `model.safetensors` into `weights/virchow2/`; read from there, no network | encoder comparison (R1 #7) |
+| `uni` | patch token 1024 + tile CLS 1024 + RGB 3 = 2051 | UNI v1, **gated**: request access at huggingface.co/MahmoodLab/UNI, download `pytorch_model.bin` into `weights/uni/` (or pass `--ckpt_dir`) | encoder comparison |
+| `virchow2` | patch token 1280 + tile CLS 1280 + RGB 3 = 2563 | paige-ai/Virchow2, **gated** (CC-BY-NC-ND 4.0): request access, `huggingface-cli login`, download `config.json` and `model.safetensors` into `weights/virchow2/`; read from there, no network | encoder comparison |
 
 All weights live in `weights/` (not in git; layout and download commands in `weights/README.md`). A worktree needs a
 link to it, or set `P2G_WEIGHTS` to the folder.
@@ -176,7 +175,7 @@ Per-location uncertainty, after the combine: `python demo/uncertainty.py` (`unce
 | downsampling benchmark and baselines | `simulation/`, `baselines/`, `evaluation/` |
 | matched-size quality-filtering ablations | `ablation/setup_qc_ablation.sh` (arms), `core/preprocess_random_matched_mask.py`, `ablation/qc_xenium_stripe/`, `ablation/qc_cosmx_fov/`; scores: `evaluation/run_evaluation.sh` |
 | post-Xenium Visium HD evaluation | `archive/revision_round1_analyses/post_Xenium_Visium_HD_evaluation/` (as run) |
-| edge–core differential expression | `downstream/de_edge_core/` (spatial permutation test; Fig. 4e, Supplementary Fig. 6) |
+| edge–core differential expression | `downstream/de_edge_core/` (spatial permutation test; Fig. 4g–i, Supplementary Fig. 9) |
 | glomerular morphometry | `figures/fig5/glomeruli_morphometry.py` (with the modules of `figures/` it imports) |
 | cross-sample predictions (CRC, LUAD, breast cancer) | `downstream/cross_sample_cosine/` (`run_cross_cosine.sh`, `cross_sample_eval.py`), `evaluation/cross_sample_baselines.py` |
 
@@ -186,10 +185,10 @@ folders as arguments (`--root`, `--out`, ...) or edit the launcher's variables.
 
 **Models.** All models were retrained with the final configuration for this revision (300 epochs; 600 for the two
 CosMx kidney sections). The exception is the comparison with the pathologists' annotations in CRC and LUAD
-(Figs. 6a,c and 7a,b, Supplementary Figs. 12–15), which keeps the clusters and scores of the previous version and its
+(Figs. 6a,c and 7a,b, Supplementary Figs. 16–19), which keeps the clusters and scores of the previous version and its
 models; the CRC tissue clusters there were computed with GPU-accelerated k-means (RAPIDS cuML) because of the large
 number of superpixels.
 
-**Data not in this repository.** The input data are public (manuscript, Data Availability). The pathologists'
-annotations are not distributed. Encoder weights: `weights/README.md`. The quality-control masks are made by the
+**Data not in this repository.** The datasets are listed under Data Availability in the manuscript; the LUAD Visium
+sections and the pathologists' annotations are not public. Encoder weights: `weights/README.md`. The quality-control masks are made by the
 pipeline (`core/preprocess_pipeline.sh`) from the H&E image and the counts.

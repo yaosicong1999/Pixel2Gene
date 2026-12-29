@@ -1,6 +1,6 @@
-# de_edge_core — LUAD P11 edge vs core DE on the retrained prediction (R1 #2)
+# de_edge_core — LUAD P11 edge vs core differential expression
 
-Reruns every number of the response to Reviewer 1, comment 2 on the **retrained** Pixel2Gene prediction of
+Computes the edge–core analyses on the **retrained** Pixel2Gene prediction of
 LUAD P11, holding everything else fixed, and reports old and new side by side.
 
 ## What is fixed (read only, from the old runs)
@@ -39,7 +39,7 @@ must reproduce the letter numbers (`letter` column) before the `new` column is t
 
 Local test: synthetic data end to end (prep → 10 tasks → summary); measured results identical to the "old" run (max diff 0).
 
-## LUAD P24 (Supplementary Fig. 6): `DE_SAMPLE=P24`
+## LUAD P24 (Supplementary Fig. 9): `DE_SAMPLE=P24`
 Same analysis for P24. Old run: `de_key_tests/phase2/P24` (enhanced = `fuduan_data/P24/exp1_P24_predict_hipt_raw/exp1`,
 the P24 model's own prediction). New enhanced: `xenium/LUAD_P24_full/in_sample/qc_predict_hipt/qc` (same P24 -> P24
 design; same grid 1072 x 2992 as `P24_Tumor_detection`). Fixed, read only: `de_key_tests/cache_P24` (genes, Xo, half A),

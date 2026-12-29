@@ -1,4 +1,4 @@
-"""Cluster marker fold changes of each method against the original data (R3 #7/8, part b); no GPU.
+"""Cluster marker fold changes of each method against the original data; no GPU.
 
 Clusters: the fixed reference of the gene-set analysis, i.e. the original data clustered on all predicted genes at
 MiniBatchKMeans seed 0 (--labels, <dataset>/evaluation_genesets/ALL/ref_same/seed0/labels/original.pickle; -1 outside
