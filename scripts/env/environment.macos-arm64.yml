@@ -1,0 +1,54 @@
+# macOS on Apple silicon (osx-arm64). Same package versions as the linux-64 lock where they exist, but SOLVED
+# (conda-forge + PyPI), so builds differ: outputs are not guaranteed to be identical to the reference machine
+# (README.md, "Install by platform"). No CUDA: evaluation, baselines and uncertainty run; preprocessing and
+# training need an NVIDIA GPU (Linux or Windows).
+#   conda env create -f env/environment.macos-arm64.yml && conda activate pixel2gene
+# With an Intel (osx-64) conda on Apple silicon (it runs under Rosetta and reports macOS 10.16):
+#   CONDA_SUBDIR=osx-arm64 CONDA_OVERRIDE_OSX=$(sw_vers -productVersion) conda env create -f env/environment.macos-arm64.yml
+#   conda activate pixel2gene && conda config --env --set subdir osx-arm64
+# Solve checked 2026-12-14 (micromamba --platform osx-arm64): python 3.8.20, OpenBLAS 0.3.25; PyPI wheels exist for
+# every pip package (sewar and session-info: source only, pure Python; cp38 macosx_11_0_arm64). Installed and imported on an M2 Pro, macOS 15.8, with Miniforge (2026-12-14).
+name: pixel2gene
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.8
+  - numpy=1.23.5
+  - pandas=2.0.3
+  - scipy=1.10.1
+  - scikit-learn=1.3.2
+  - scikit-image=0.19.3
+  - pyarrow=17.0.0
+  - matplotlib-base=3.7.3
+  - seaborn=0.13.2
+  - threadpoolctl=3.5.0
+  - joblib=1.3.2
+  - einops=0.7.0
+  - libblas=*=*openblas          # OpenBLAS, as the lock (not MKL / Accelerate)
+  - numba=0.58.1
+  - h5py=3.10.0
+  - statsmodels=0.14.1
+  - networkx=3.1
+  - pyyaml=6.0.1
+  - tqdm=4.66.2
+  - psutil=5.9.8
+  - pip
+  - pip:
+      - torch==2.4.1                # PyPI: CPU + Apple MPS
+      - pillow==10.2.0              # PyPI wheel: bundled libjpeg-turbo, the decoder of the reference embeddings
+      - torchvision==0.19.1
+      - pytorch-lightning==2.0.8
+      - timm==1.0.11
+      - safetensors==0.4.5
+      - huggingface-hub==0.26.2
+      - opencv-python==4.9.0.80
+      - tifffile==2023.7.10
+      - zarr==2.16.1
+      - anndata==0.9.2
+      - scanpy==1.9.3
+      - umap-learn==0.5.6
+      - pynndescent==0.5.13
+      - brokenaxes==0.6.2
+      - sewar==0.4.6
+      - tqdm_joblib==0.0.4
