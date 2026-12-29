@@ -1,4 +1,4 @@
-"""Cross-sample predictions against trivial baselines (letter R1 #3, R3 #12/13; Fig. R2-10 / R3-7, Supp. Fig. 24).
+"""Cross-sample predictions against trivial baselines.
 
 The cross-sample cosine of the letter (median 0.71-0.80) has no reference point: this script scores, per gene, the
 Pixel2Gene cross-sample prediction next to two predictors that know nothing about the target's expression:

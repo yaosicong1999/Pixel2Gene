@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the quality-filtering ablation folders (letter R2#3, R3#7) in data_revision2/ablation/.
+# Build the quality-filtering ablation folders in data_revision2/ablation/.
 # Run as a file (bash ablation/setup_qc_ablation.sh), on a compute node: it reads full cnts tables.
 # Reads, never changes: data_revision/{Xenium-CRC-P2-stripe,Xenium-HLC-stripe-multi,HK3039_fov30d} and data_revision2/<tech>/<D>/.
 # Writes: ablation/<task>/<D>/{inputs_<kind>/, extras/, <arm>/{inputs -> ../inputs_<kind>, config.sh}}.

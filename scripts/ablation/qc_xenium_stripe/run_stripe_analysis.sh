@@ -1,5 +1,5 @@
 #!/bin/bash
-# Stripe ablation analysis of one dataset (letter R2#3 / R3#7): residual stripe and accuracy against the pre-stripe truth.
+# Stripe ablation analysis of one dataset: residual stripe and accuracy against the pre-stripe truth.
 #   D=CRC-P2 [ARMS="filter_p70 random_matched_p70"] [P_I_ORDER=<revision 1 striped cnts.parquet>] bash ablation/qc_xenium_stripe/run_stripe_analysis.sh
 # Reads  data_revision2/ablation/qc_xenium_stripe/<D>/{<arm>/preprocess,<arm>/in_sample,extras/hard_stripe_p_i.pickle}
 #        and the truth data_revision2/xenium/<D>/inputs/.

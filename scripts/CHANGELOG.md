@@ -17,7 +17,7 @@
   run on it unchanged. A summary per cluster is written next to the mask (`mask-small-qc.png.summary.csv`).
 - Port of revision 1's `preprocess_exp2_contour_only_matched.py` (exp2, removed in 2d0516f), which took the per-cluster
   counts from a CSV; here they are counted from the UMI mask. Used for the Xenium stripe and CosMx FOV ablations
-  (letter R2#3, Supp. Fig. 28). Tested on a synthetic mask: per-cluster sizes match exactly.
+. Tested on a synthetic mask: per-cluster sizes match exactly.
 
 ## 2026-12-14: conda env renamed to `pixel2gene`
 

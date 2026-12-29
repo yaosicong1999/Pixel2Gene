@@ -1,5 +1,5 @@
 #!/bin/bash
-# evaluation/run_geneset_nmi.sh: clustering agreement of one gene set (R3 #7/8, part a) with evaluation/cluster_nmi.py, the
+# evaluation/run_geneset_nmi.sh: clustering agreement of one gene set with evaluation/cluster_nmi.py, the
 # settings of the main evaluation (evaluation/run_evaluation.sh, NMI=1): truth inputs_original/, domain inputs/, mask
 # run/mask-small-locs_hs.png, k = 15, MiniBatchKMeans seeds 0-4. Each model is a separate cluster_nmi.py call (same
 # computation; rows accumulate in fig2c_nmi_icc.tsv), so a model whose clustering stops (cluster_nmi.py requires exactly

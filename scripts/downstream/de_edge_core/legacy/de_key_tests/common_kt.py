@@ -1,4 +1,4 @@
-"""Shared pieces for the R1 #2 key tests (T1 DEG gain, T2 per-gene spatial permutation, T3 fold-change retention).
+"""Shared pieces for the key tests (T1 DEG gain, T2 per-gene spatial permutation, T3 fold-change retention).
 
 Data loading, METIS partitioning and the DE test come UNCHANGED from the pilot / de_null code:
   ../de_pilot/common.py  (load_ro, norm, thin_rng, CHUNK, SEED_BASE)

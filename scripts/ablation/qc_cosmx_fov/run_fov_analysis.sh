@@ -1,5 +1,5 @@
 #!/bin/bash
-# CosMx FOV ablation analysis (letter R2#3, Fig. R2-7; Supp. Fig. 28): residual FOV artefact and accuracy against the
+# CosMx FOV ablation analysis: residual FOV artefact and accuracy against the
 # original (pre-downsampling) HK3039 counts. Revision 1 showed this only qualitatively (glomeruli in affected vs
 # unaffected FOVs); here it is measured as in the stripe ablation, with the FOVs playing the role of the bands:
 #   unaffected spots (p = 1) vs spots of the downsampled FOVs (p = 0; extras/downsampled_spots.txt)

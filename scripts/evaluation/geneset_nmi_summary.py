@@ -1,4 +1,4 @@
-"""Collect the gene-set clustering agreement runs (R3 #7/8, part a) of one or more datasets.
+"""Collect the gene-set clustering agreement runs of one or more datasets.
 
 Layout per dataset: <dataset>/evaluation_genesets/<set>/{ref_same,ref_all}/seed<s>/fig2c_nmi_icc.tsv (evaluation/cluster_nmi.py)
   ref_same  reference = the original data clustered on the same gene set at seed 0 (fixed for seeds 1-4)

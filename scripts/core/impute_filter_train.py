@@ -515,7 +515,7 @@ def get_args():
                         help='features (impute_by_basic.EMB_FILES): hipt, uni, virchow2 = extract_features.py --encoder; hipt_raw, '
                              'uni_tile, virchow2_tile = the same under earlier file names; hipt_smooth = smoothed HIPT')
     parser.add_argument('--loss', type=str, default='mse', choices=['mse', 'nb'],
-                        help='mse: min-max counts, MSE of the patch mean (the method). nb: ablation (letter R2#1), raw counts, '
+                        help='mse: min-max counts, MSE of the patch mean (the method). nb: ablation, raw counts, '
                              'NB likelihood of the patch sum, z-scored embeddings, NB lr defaults (revision 1 *_nb.py)')
     parser.add_argument('--dry_run', action='store_true',
                         help='load all inputs, build the training dataset and exit (no training, nothing saved but train-gene-names.txt)')

@@ -1,5 +1,5 @@
 #!/bin/bash
-# LUAD P11 edge-core DE (R1 #2) on the retrained prediction. Run from scripts/:
+# LUAD P11 edge-core DE on the retrained prediction. Run from scripts/:
 #   STEP=check   bash downstream/de_edge_core/run_de_edge_core.sh   # paths / grids / genes only, no job
 #   bash downstream/de_edge_core/run_de_edge_core.sh                # submit prep -> task array -> summary
 #   STEP=summary bash downstream/de_edge_core/run_de_edge_core.sh   # resubmit only the summary

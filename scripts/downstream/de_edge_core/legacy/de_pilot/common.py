@@ -1,4 +1,4 @@
-"""Shared pieces for the R1 #2 DE pilot, phase 2 (P11, measured-only depth x pseudobulk-size scan).
+"""Shared pieces for the DE pilot, phase 2 (P11, measured-only depth x pseudobulk-size scan).
 
 The METIS / DE functions come UNCHANGED from the original script, through the copy in ../de_null/
 (revision_claude_run_de_metis_pseudobulk.py, imported by de_null_run.py). Nothing here writes to

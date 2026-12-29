@@ -13,7 +13,7 @@ UMI_PERCENTILE=30                      # QC: per cluster, drop bins below this U
 QC_MASK=${QC_MASK:-umi}                # umi: the UMI QC mask | random_matched: ablation control, same size per cluster, random bins
 ENCODER=${ENCODER:-hipt}               # model features: hipt | uni | virchow2 (the QC clustering always uses hipt)
 EPOCHS=300                             # training epochs per fold
-LOSS=${LOSS:-mse}                      # mse (the method) | nb: loss ablation, NB likelihood of raw counts (letter R2#1)
+LOSS=${LOSS:-mse}                      # mse (the method) | nb: loss ablation, NB likelihood of raw counts
 N_FOLDS=10                             # spatial folds of the QC mask
 FOLDS=${FOLDS-$(seq -s ' ' 0 $((N_FOLDS - 1)))}   # folds to train / predict (default all; FOLDS=0 for one fold)
 CONDA_SH=$HOME/miniconda3/etc/profile.d/conda.sh   # conda's shell setup
