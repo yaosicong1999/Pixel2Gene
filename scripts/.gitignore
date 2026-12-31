@@ -1,9 +1,0 @@
-# model weights (1.1 GB) and caches
-vit_checkpoints/
-core/vit_checkpoints
-weights/*
-!weights/README.md
-__pycache__/
-*.pyc
-logs/
-.claude/settings.local.json
