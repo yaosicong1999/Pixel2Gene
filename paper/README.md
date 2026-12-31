@@ -25,10 +25,9 @@ and `revision_claude_comparison_metrics.py` are also from the first revision; `c
 
 ## Models
 
-All models were retrained with the final configuration (300 epochs; 600 for the two CosMx kidney sections). The
-exception is the comparison with the pathologists' annotations in CRC and LUAD (Figs. 6a,c and 7a,b, Supplementary
-Figs. 16–19), which keeps the clusters and scores of the previous version and its models. The CRC tissue clusters there
-were computed with GPU-accelerated k-means (RAPIDS cuML) because of the large number of superpixels.
+The models attached to release v2.1 (`../README.md`, Trained models) were trained with the final configuration: 300
+epochs; 600 for the two CosMx kidney sections. The CRC tissue clusters compared with the pathologists' annotations were
+computed with GPU-accelerated k-means (RAPIDS cuML) because of the large number of superpixels.
 
 ## Data
 

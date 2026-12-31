@@ -10,7 +10,7 @@
   argument; the jobs in `paper/post_xenium_visium_hd/` run from the repository (`P2G_REPO`).
 - Fixed: `tools/collect_run_metrics.py` added up the times of a step that was run more than once into the same log. It now
   gives the mean per run (column `n_runs`).
-- Release v2.1 has the HIPT-based fold models of the manuscript and the HIPT encoder weights attached (README.md, Trained
+- Release v2.1 has HIPT-based fold models (final configuration) and the HIPT encoder weights attached (README.md, Trained
   models; `weights/README.md`).
 - Removed: `config/run.example.sh` (options that no longer exist), `docs/moved_files.tsv`, `docs/preprocessing_flow_fig2.md`.
 

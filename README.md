@@ -65,7 +65,7 @@ CONFIG=demo/example/CRC-P2/config.sh bash run_pixel2gene.sh            # all 10 
 
 ## Trained models
 
-The HIPT-based models of the manuscript are attached to
+HIPT-based models trained with the final configuration are attached to
 [release v2.1](https://github.com/yaosicong1999/Pixel2Gene/releases/tag/v2.1): 35 runs, 10 fold models each.
 
 | file | runs |
