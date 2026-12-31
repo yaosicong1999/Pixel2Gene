@@ -12,6 +12,9 @@ __pycache__/
 # encoder weights (weights/README.md)
 /weights/*
 !/weights/README.md
+
+# trained models of the release (README.md)
+/models/
 vit_checkpoints/
 
 # run outputs

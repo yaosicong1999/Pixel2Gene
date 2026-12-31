@@ -14,7 +14,16 @@ weights/
 ```
 
 Getting them:
-- HIPT: the public checkpoints of github.com/mahmoodlab/HIPT (`HIPT_4K/Checkpoints/`).
+- HIPT: the public checkpoints of github.com/mahmoodlab/HIPT (`HIPT_4K/Checkpoints/`), also attached unchanged to this
+  repository's release v2.1. From the repository root:
+  ```bash
+  mkdir -p weights/hipt
+  for f in vit256_small_dino.pth vit4k_xs_dino.pth; do
+    curl -L -o weights/hipt/$f https://github.com/yaosicong1999/Pixel2Gene/releases/download/v2.1/$f
+  done
+  ```
+  License: Apache 2.0 with Commons Clause (they may not be sold), licensor Mahmood Lab;
+  text: https://github.com/mahmoodlab/HIPT/blob/master/LICENSE.
 - UNI: request access at huggingface.co/MahmoodLab/UNI, then
   `huggingface-cli download MahmoodLab/UNI pytorch_model.bin --local-dir weights/uni`.
 - Virchow2: request access at huggingface.co/paige-ai/Virchow2, `huggingface-cli login`, then

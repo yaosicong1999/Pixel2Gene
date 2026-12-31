@@ -63,6 +63,33 @@ CONFIG=demo/example/CRC-P2/config.sh FOLDS=0 bash run_pixel2gene.sh    # one fol
 CONFIG=demo/example/CRC-P2/config.sh bash run_pixel2gene.sh            # all 10 folds
 ```
 
+## Trained models
+
+The HIPT-based models of the manuscript are attached to
+[release v2.1](https://github.com/yaosicong1999/Pixel2Gene/releases/tag/v2.1): 35 runs, 10 fold models each.
+
+| file | runs |
+|---|---|
+| `pixel2gene_v2.1_models_visiumhd.tar` | 8 Visium HD samples |
+| `pixel2gene_v2.1_models_xenium.tar` | 13 Xenium samples |
+| `pixel2gene_v2.1_models_cosmx_and_ablation.tar` | CosMx HK2844 and HK3039 (600 epochs) and 12 ablation runs |
+
+Each run is `<run>/in_sample/qc_train_hipt/qc_fold_<k>/` (`states/00/model.pt`, `meta.npz`, `model_meta.pkl`,
+`train-gene-names.txt`); `<run>/preprocess/` holds the training and test masks of the folds (not included for the two
+negative-binomial runs, `loss_nb_vs_mse/`). Models with UNI or Virchow2 features are not included.
+
+To predict your own sample with them, preprocess it, then load the models as another sample's (`demo/README.md`,
+Cross-sample). On a GPU node, for the Xenium CRC-P2 models:
+
+```bash
+BASE=https://github.com/yaosicong1999/Pixel2Gene/releases/download/v2.1
+mkdir -p models && curl -L $BASE/pixel2gene_v2.1_models_xenium.tar | tar -xf - -C models
+export CONFIG=<DATA>/config.sh
+bash demo/preprocess.sh
+export MODE=cross_sample SOURCE=xenium-CRC-P2 WEIGHTS_DIR=$PWD/models/xenium/CRC-P2/in_sample/qc_train_hipt/
+bash demo/train.sh && bash demo/predict.sh    # train.sh only copies the models; nothing is trained
+```
+
 ## Formatting Visium HD and Xenium outputs
 
 `data_formatting/` turns Space Ranger and Xenium outputs into `cnts.parquet`, `he-raw.jpg`, `locs-raw.tsv` and
@@ -76,4 +103,5 @@ of the manuscript; check the cases marked in the comments (image format, croppin
 
 ## License
 
-See [LICENSE](LICENSE).
+See [LICENSE](LICENSE). The HIPT encoder weights attached to the release are the work of the Mahmood Lab, under their own
+license (`weights/README.md`).
