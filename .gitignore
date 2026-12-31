@@ -22,3 +22,4 @@ logs/
 /demo/example/*/preprocess/
 /demo/example/*/in_sample/
 /demo/example/*/cross_sample/
+/tutorial/CRC-P2-D/

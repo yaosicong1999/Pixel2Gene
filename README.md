@@ -10,6 +10,7 @@ to enable comprehensive, histology-guided spatial profiling.
 |---|---|
 | `run_pixel2gene.sh` | the whole pipeline in one command |
 | `demo/` | settings (`config.sh`), step scripts, example data; start with [`demo/README.md`](demo/README.md) |
+| `tutorial/` | [step by step](tutorial/README.md) on a Visium HD section: train, load our models, UNI / Virchow2, baselines, evaluation |
 | `core/` | preprocessing, histology features (HIPT, UNI, Virchow2), training, prediction |
 | `uncertainty_quantification/` | per-location uncertainty of the predictions |
 | `data_formatting/` | Visium HD and Xenium outputs to the input format |

@@ -67,7 +67,7 @@ elif [ -n "${N_EVAL_HEG}${N_EVAL_HVG}" ]; then
     echo "[$(date '+%F %T')] evaluation genes requested: top ${N_EVAL_HEG:-0} by total UMI + top ${N_EVAL_HVG:-0} by variance of the input counts"
     mkdir -p "${OUT}selection"
     if [ ! -f "${OUT}selection/gene-names.txt" ]; then
-        (cd core && python preprocess_select_genes.py "${INPUT}" --n_heg "${N_EVAL_HEG:-0}" --n_hvg "${N_EVAL_HVG:-0}" --out "${OUT}selection/gene-names.txt")
+        (cd ../core && python preprocess_select_genes.py "${INPUT}" --n_heg "${N_EVAL_HEG:-0}" --n_hvg "${N_EVAL_HVG:-0}" --out "${OUT}selection/gene-names.txt")
     fi
     REQ=(--requested "${OUT}selection/gene-names.txt")
 fi

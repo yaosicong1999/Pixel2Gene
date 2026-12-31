@@ -12,6 +12,8 @@
   gives the mean per run (column `n_runs`).
 - Release v2.1 has HIPT-based fold models (final configuration) and the HIPT encoder weights attached (README.md, Trained
   models; `weights/README.md`).
+- New `tutorial/`: training, loading the released models, UNI / Virchow2, baselines and evaluation on CRC-P2-D.
+- Fixed: `paper/evaluation/run_evaluation.sh` looked for `core/` in the wrong folder after the move.
 - Removed: `config/run.example.sh` (options that no longer exist), `docs/moved_files.tsv`, `docs/preprocessing_flow_fig2.md`.
 
 ## 2026-12-22: `main_figs/` archived, figure scripts go to `figures/`
