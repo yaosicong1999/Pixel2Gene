@@ -10,6 +10,7 @@ PIXEL level of the morphology image,
 PIXEL level of the morphology image into the PIXEL level of the H&E image in the he.tiff
 '''
 import os
+import sys
 import numpy as np
 import pandas as pd
 from ome_types import from_tiff
@@ -64,7 +65,9 @@ def generate_homograph(in_dir,
         morphology_to_he,
         delimiter=',', )
 def main():
-    data_dir = "/Users/sicongy/data/xenium/human_lung_cancer_xenium_v1/"
+    if len(sys.argv) != 2:
+        sys.exit('usage: python keypoints_to_homograph.py <Xenium output folder>  (with extras/)')
+    data_dir = sys.argv[1].rstrip('/') + '/'
     generate_homograph(in_dir=data_dir,
                        morph_keypoints_level=2,
                        he_keypoints_level=2,

@@ -4,15 +4,16 @@
 #BSUB -e hlc_tableR3.%J.error
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate pixel2gene
-cd $HOME/ssh_remote/pixel2gene_revision2/scripts
+cd "${P2G_REPO:?set P2G_REPO to the folder of this repository}/paper/post_xenium_visium_hd"; source ../pythonpath.sh
 python - <<'PY'
+import os
 import pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.font_manager as fm
-fm.fontManager.addfont("$HOME/Arial.ttf")
+fm.fontManager.addfont(os.path.expandvars("$HOME/Arial.ttf"))
 import matplotlib.pyplot as plt
 plt.rcParams['font.family']='Arial'; plt.rcParams['pdf.fonttype']=42; plt.rcParams['ps.fonttype']=42
-SM="$HOME/data_revision/Xenium-HLC-stripe-multi"; OUT=f"{SM}/stripe_bandcontrast_top50expr"
+SM=os.path.expandvars("$HOME/data_revision/Xenium-HLC-stripe-multi"); OUT=f"{SM}/stripe_bandcontrast_top50expr"
 cols=["Condition","Training superpixels","Median UMI","Mean stripe contrast","Median residual stripe retained"]
 rows=[
  ["Pre-simulation reference","— (ground truth)","—","0.010","—"],

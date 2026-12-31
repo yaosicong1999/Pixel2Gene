@@ -1,6 +1,6 @@
 #!/bin/bash
 # Stripe ablation analysis of one dataset: residual stripe and accuracy against the pre-stripe truth.
-#   D=CRC-P2 [ARMS="filter_p70 random_matched_p70"] [P_I_ORDER=<revision 1 striped cnts.parquet>] bash ablation/qc_xenium_stripe/run_stripe_analysis.sh
+#   D=CRC-P2 [ARMS="filter_p70 random_matched_p70"] [P_I_ORDER=<revision 1 striped cnts.parquet>] bash paper/qc_ablation/qc_xenium_stripe/run_stripe_analysis.sh
 # Reads  data_revision2/ablation/qc_xenium_stripe/<D>/{<arm>/preprocess,<arm>/in_sample,extras/hard_stripe_p_i.pickle}
 #        and the truth data_revision2/xenium/<D>/inputs/.
 # Writes data_revision2/ablation/qc_xenium_stripe/<D>/results/{bandcontrast,accuracy}/ (bandcontrast: residual stripe,
@@ -25,7 +25,7 @@ for arm in ${ARMS}; do
     runs+=(--run "${arm}=${q}"); dirs+=("${A}/${arm}/in_sample/")
 done
 echo "[$(date '+%F %T')] ${D}: residual stripe of ${ARMS}"
-python "${ROOT}/ablation/qc_xenium_stripe/stripe_bandcontrast.py" --input_pref ${A}/${first}/preprocess/ --truth_pref ${TRUTH} \
+python "${ROOT}/qc_ablation/qc_xenium_stripe/stripe_bandcontrast.py" --input_pref ${A}/${first}/preprocess/ --truth_pref ${TRUTH} \
     --mask ${A}/${first}/preprocess/mask-small-locs_hs.png --p_i ${A}/extras/hard_stripe_p_i.pickle --p_i_order ${P_I_ORDER} \
     "${runs[@]}" --n_top 50 --out ${A}/results/bandcontrast/
 echo "[$(date '+%F %T')] ${D}: accuracy against the pre-stripe truth"

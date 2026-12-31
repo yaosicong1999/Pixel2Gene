@@ -26,7 +26,7 @@ Output: <out_root>/run_histknn_k<k>/ (common.py), each with feature_scale.tsv (p
 means and SDs over the mask superpixels, total variance and its share = the block's weight in the Euclidean distance).
 
 usage (baselines/run_baselines.sh):
-  python baselines/histology_knn.py --prep <PREP> --features zscore --mask <PREP>mask-small-locs.png \\
+  python paper/baselines/histology_knn.py --prep <PREP> --features zscore --mask <PREP>mask-small-locs.png \\
       --genes <PREP>gene-names.txt --out_root <OUT_ROOT> --k 10 50 100
 """
 import argparse

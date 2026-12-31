@@ -1,13 +1,13 @@
 #!/bin/bash
 # Build the quality-filtering ablation folders in data_revision2/ablation/.
-# Run as a file (bash ablation/setup_qc_ablation.sh), on a compute node: it reads full cnts tables.
+# Run as a file (bash paper/qc_ablation/setup_qc_ablation.sh), on a compute node: it reads full cnts tables.
 # Reads, never changes: data_revision/{Xenium-CRC-P2-stripe,Xenium-HLC-stripe-multi,HK3039_fov30d} and data_revision2/<tech>/<D>/.
 # Writes: ablation/<task>/<D>/{inputs_<kind>/, extras/, <arm>/{inputs -> ../inputs_<kind>, config.sh}}.
 # ONLY=stripe | fov: build one part only (default both). The FOV set is a per-FOV resample, not a thinning:
 # totals drop by gamma but single entries can rise, so its check compares per-FOV totals with fov_summary.tsv.
 # Arms: filter_p70 (QC_MASK=umi) and random_matched_p70 (QC_MASK=random_matched) for every set; HLC also filter_p50, filter_p90.
 set -u
-SCRIPTS=$(cd "$(dirname "$0")/.." && pwd)
+SCRIPTS=$(cd "$(dirname "$0")/../.." && pwd)
 R1=/project/pixel2gene/data_revision
 R2=/project/pixel2gene/data_revision2
 AB=${R2}/ablation
@@ -52,7 +52,7 @@ make_arm() {
     ln -sfn "../$2" "${dir}/inputs"
     sed -e "s|^DATASET=[^ ]*|DATASET=$5|" -e "s|^DATA=[^ ]*|DATA=${dir}/|" \
         -e "s|^UMI_PERCENTILE=[^ ]*|UMI_PERCENTILE=$6|" -e '/^QC_MASK=/d' "$3" > "${dir}/config.sh"
-    echo "QC_MASK=$7                      # ablation arm, set by ablation/setup_qc_ablation.sh" >> "${dir}/config.sh"
+    echo "QC_MASK=$7                      # ablation arm, set by paper/qc_ablation/setup_qc_ablation.sh" >> "${dir}/config.sh"
     grep -E '^(DATASET|DATA|UMI_PERCENTILE|QC_MASK)=' "${dir}/config.sh" | sed "s|^|  $4: |"
 }
 

@@ -6,7 +6,7 @@
 # 15 clusters) does not stop the others; failures are listed in <OUT>/failed.txt.
 #   REF=same: seed 0 clusters the original data on the set (reference); seeds 1-4 keep that reference fixed.
 #   REF=all:  every seed uses the fixed reference <G>/ALL/ref_same/seed0/labels/original.pickle (original data, all genes).
-# usage: DATASET=<dataset folder> TRUTH=<inputs_original/ prefix> SET=H|HM|ALL REF=same|all bash evaluation/run_geneset_nmi.sh
+# usage: DATASET=<dataset folder> TRUTH=<inputs_original/ prefix> SET=H|HM|ALL REF=same|all bash paper/evaluation/run_geneset_nmi.sh
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 B=${DATASET%/}; G=${B}/evaluation_genesets

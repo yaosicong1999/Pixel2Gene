@@ -1,7 +1,7 @@
 # Model weights (not in git)
 
 `core/features/registry.py` reads every feature-extractor weight from this folder (`WEIGHTS_DIR`), or from the folder in
-the environment variable `P2G_WEIGHTS`. In a git worktree, link this folder in (`ln -s <main>/scripts/weights weights`)
+the environment variable `P2G_WEIGHTS`. In a git worktree, link this folder in (`ln -s <main>/weights weights`)
 or set `P2G_WEIGHTS`.
 
 ```

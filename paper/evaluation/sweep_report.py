@@ -9,7 +9,7 @@ Writes <sweep>report/:
                  Wilcoxon p of paired.tsv, and whether the best setting is at an end of the grid
   beats.tsv      every setting whose median beats HIPT's in any accuracy column of summary.tsv or in NMI (seed 0)
   settings.tsv   every setting: all summary.tsv columns, NMI (seed 0)
-usage: python evaluation/sweep_report.py <dataset folder> [--sweep <folder>]   (default <dataset>/evaluation_sweep/)
+usage: python paper/evaluation/sweep_report.py <dataset folder> [--sweep <folder>]   (default <dataset>/evaluation_sweep/)
 """
 import argparse
 import os

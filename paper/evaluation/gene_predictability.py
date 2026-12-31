@@ -33,7 +33,7 @@ from scipy import stats
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-for _p in ('baselines', 'shared', 'core'):
+for _p in ('baselines', 'shared', '../core'):
     if os.path.join(REPO, _p) not in sys.path:
         sys.path.insert(0, os.path.join(REPO, _p))
 sys.path.insert(0, HERE)

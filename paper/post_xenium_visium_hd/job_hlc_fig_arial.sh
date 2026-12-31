@@ -4,17 +4,17 @@
 #BSUB -e hlc_fig_arial.%J.error
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate pixel2gene
-cd $HOME/ssh_remote/pixel2gene_revision2/scripts
+cd "${P2G_REPO:?set P2G_REPO to the folder of this repository}/paper/post_xenium_visium_hd"; source ../pythonpath.sh
 python - <<'PY'
 import numpy as np, pandas as pd, pickle, os
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.font_manager as fm
-fm.fontManager.addfont("$HOME/Arial.ttf")
+fm.fontManager.addfont(os.path.expandvars("$HOME/Arial.ttf"))
 import matplotlib.pyplot as plt
 plt.rcParams['font.family']='Arial'; plt.rcParams['pdf.fonttype']=42; plt.rcParams['ps.fonttype']=42
 print("registered Arial:", [f.name for f in fm.fontManager.ttflist if 'Arial' in f.name][:3])
 
-SM="$HOME/data_revision/Xenium-HLC-stripe-multi"
+SM=os.path.expandvars("$HOME/data_revision/Xenium-HLC-stripe-multi")
 OUT=f"{SM}/stripe_bandcontrast_top50expr"
 mask=np.array(__import__('PIL.Image',fromlist=['Image']).open(f"{SM}/mask-small-hs.png"))
 from PIL import Image; Image.MAX_IMAGE_PIXELS=None

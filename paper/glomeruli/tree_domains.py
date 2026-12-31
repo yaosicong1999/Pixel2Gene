@@ -186,7 +186,7 @@ def run_glomeruli(a):
     rows, per = [], []
     fig, axes = plt.subplots(1, 4, figsize=(17, 7))
     for si, s in enumerate(('HK3039', 'HK2844')):
-        im = fp.read(f'{fp.HERE}/fig5/r1_panels/{s}_glomeruli.png').astype(int)
+        im = fp.read(f'{fp.HERE}/r1_panels/{s}_glomeruli.png').astype(int)
         old_t, old_g = ~(im >= 250).all(-1), ((im - GLOM) ** 2).sum(-1) < 100
         n_old = len(np.unique(find_glomeruli(old_g, 1, 1)[0])) - 1
         for f in seeds(a, s):

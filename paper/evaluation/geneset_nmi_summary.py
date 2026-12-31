@@ -7,7 +7,7 @@ Layout per dataset: <dataset>/evaluation_genesets/<set>/{ref_same,ref_all}/seed<
 Writes --out (one table for all datasets): per dataset, set, reference and model, NMI and ARI mean and SD (ddof = 1) over
 the seeds found, n_seeds, and the seeds missing; and label_identity.tsv: for each model and seed of the sets with both
 references, whether the cluster labels of ref_same and ref_all are identical (they are computed independently and should be).
-usage: python evaluation/geneset_nmi_summary.py --dataset crc=<CRC dataset> --dataset mb=<MB dataset> --out <file.tsv>
+usage: python paper/evaluation/geneset_nmi_summary.py --dataset crc=<CRC dataset> --dataset mb=<MB dataset> --out <file.tsv>
 """
 import argparse
 import os

@@ -39,7 +39,7 @@ def main():
     ap.add_argument('--out', default=None, help='output folder (default: --prefix)')
     ap.add_argument('--device', default='cuda')
     ap.add_argument('--batch_size', type=int, default=32, help='tiles per forward pass (uni, virchow2)')
-    ap.add_argument('--ckpt_dir', default=None, help='uni: folder of the downloaded checkpoint (pytorch_model.bin); default scripts/weights/uni/')
+    ap.add_argument('--ckpt_dir', default=None, help='uni: folder of the downloaded checkpoint (pytorch_model.bin); default weights/uni/')
     ap.add_argument('--smoothen-method', dest='smoothen', default='none', help='hipt only: none (raw) or cv')
     ap.add_argument('--seed', type=int, default=None, help='hipt only (default repro_config.sh SEED_FEATURES)')
     ap.add_argument('--self_test', action='store_true')

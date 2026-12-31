@@ -15,7 +15,9 @@ Image.MAX_IMAGE_PIXELS = None
 
 def main():
     ## load Xenium transcript data
-    data_dir = "/Users/sicongy/data/xenium/human_breast_cancer_FFPE/sample1_rep1/"
+    if len(sys.argv) != 2:
+        sys.exit('usage: python bin_pseudo_visium.py <Xenium output folder>  (with extras/)')
+    data_dir = sys.argv[1].rstrip('/') + '/'
     print("reading raw transcripts from " + data_dir + "...")
     transcripts_microns = pd.read_csv(data_dir + 'transcripts.csv.gz')
     print("reading transformed transcripts...")

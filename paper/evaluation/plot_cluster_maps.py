@@ -7,7 +7,7 @@ shared/plot_cluster_aligned.py) and relabelled with the matched reference IDs. C
 NMI in the titles: NMI_mean ± NMI_SD (5 seeds) from that dataset's summary.tsv.
 
 Writes to --out: cluster_maps.{pdf,png}, cluster_agreement.{pdf,png}, matching.tsv.
-usage: python evaluation/plot_cluster_maps.py --dataset CRC-P2-downsampled=<N>/evaluation \
+usage: python paper/evaluation/plot_cluster_maps.py --dataset CRC-P2-downsampled=<N>/evaluation \
            --dataset MB-downsampled=<MB>/evaluation --out <OUT>
 """
 import argparse
@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-for _p in ('shared', 'core'):                        # plot_cluster_aligned.py (shared/) imports utils, visual (core/)
+for _p in ('shared', '../core'):                        # plot_cluster_aligned.py (shared/) imports utils, visual (core/)
     if os.path.join(REPO, _p) not in sys.path:
         sys.path.insert(0, os.path.join(REPO, _p))
 from plot_cluster_aligned import get_aligned_labels  # noqa: E402

@@ -84,7 +84,7 @@ python preprocess_get_mask_combined.py "${S}mask-small-hs.png" "${S}mask-small-l
 
 if [ "${FEATURES_FROM_INPUT:-0}" = 1 ]; then
     # superpixel-size ablation: the features of the coarse grid are block means of the native ones
-    # (ablation/binning/bin_superpixels.py), never extracted again from the downsampled image
+    # (prepared outside this repository), never extracted again from the downsampled image
     for e in $(echo hipt "${ENCODER}" | tr ' ' '\n' | sort -u); do
         if [ ! -f "${INPUT}embeddings-${e}.pickle" ]; then
             echo "[ERROR] FEATURES_FROM_INPUT=1: no ${INPUT}embeddings-${e}.pickle" >&2; exit 1

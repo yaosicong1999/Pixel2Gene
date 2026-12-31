@@ -8,6 +8,7 @@ from my_utils import plot_visium_ge, plot_visium_cluster
 import tifffile
 import locale
 import os
+import sys
 import pyarrow.parquet as pq
 import pyarrow as pa
 import subprocess
@@ -32,7 +33,9 @@ def load_mask(filename, verbose=True):
         mask = mask.any(2)
     return mask
 
-data_dir = '/Users/sicongy/data/visiumHD/human_lung_cancer_post_xenium_v1/' ## change your folder here:
+if len(sys.argv) != 2:
+    sys.exit('usage: python format_visiumHD_data.py <Space Ranger output folder>  (with binned_outputs/ and extras/)')
+data_dir = sys.argv[1].rstrip('/') + '/'
 data_dir0 = data_dir
 out_dir = data_dir + 'istar_input_260113/'
 os.makedirs(out_dir, exist_ok=True)
@@ -164,7 +167,7 @@ with open(out_dir+"full_image/full-pixel-size.txt", 'w') as file:
     file.write(str(0.5))
 locs.to_csv(out_dir +"full_image/full-locs-raw.tsv", sep='\t')
 dir_temp = out_dir+"full_image/full-"
-rescale_script = "../scripts/rescale.py"
+rescale_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "core", "rescale.py")
 cmd = f"""
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate pixel2gene

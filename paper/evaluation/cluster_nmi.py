@@ -23,7 +23,7 @@ cached by model name). <out>/fig2c_params.json binds the folder to one gene list
 (the run stops otherwise).
 
 usage:
-  python evaluation/cluster_nmi.py --truth_pref <TRUTH_PREF> --mask <TISSUE_MASK> --gene_list <LIST_A> \\
+  python paper/evaluation/cluster_nmi.py --truth_pref <TRUTH_PREF> --mask <TISSUE_MASK> --gene_list <LIST_A> \\
       --out <NMI_SEED0>/ --model armA=pred:<folder>/ --model downsampled=observed:<DOWNSAMPLED_PREF> ...
   (jobs/evaluation/cluster_nmi_*.sh build the --model arguments from results/ship/model_ids.tsv)
 """
@@ -43,7 +43,7 @@ from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score, p
 from sklearn.preprocessing import LabelEncoder
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-for _p in ('shared', 'core', 'baselines'):           # common.py (baselines/), repro_config (core/), Moran's I (shared/)
+for _p in ('shared', '../core', 'baselines'):           # common.py (baselines/), repro_config (core/), Moran's I (shared/)
     if os.path.join(REPO, _p) not in sys.path:
         sys.path.insert(0, os.path.join(REPO, _p))
 import common as bc  # noqa: E402

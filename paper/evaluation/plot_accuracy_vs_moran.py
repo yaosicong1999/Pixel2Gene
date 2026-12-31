@@ -4,7 +4,7 @@ From the sweep evaluation (<dataset>/evaluation_sweep/summary.tsv: baseline sett
 reference 'original') and, for Sprod, the main evaluation (<dataset>/evaluation/summary.tsv). One line per baseline family
 through its settings (points labelled by sigma or k), single markers for HIPT, the downsampled input and Sprod, a dashed
 vertical line at the reference's Moran's I. The constant map is left out (Moran's I undefined).
-usage: python evaluation/plot_accuracy_vs_moran.py --dataset <dataset folder> ... --out <folder> [--sweep_name evaluation_sweep]
+usage: python paper/evaluation/plot_accuracy_vs_moran.py --dataset <dataset folder> ... --out <folder> [--sweep_name evaluation_sweep]
 Writes <out>accuracy_vs_moran.{pdf,png} and accuracy_vs_moran.tsv.
 """
 import argparse

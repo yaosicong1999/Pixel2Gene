@@ -18,7 +18,7 @@ Labels: --labels, the original data's labels of a cluster_nmi.py run (labels/ori
 evaluation superpixels must be those of that run (same truth, domain and mask), checked by their count.
 
 usage:
-  python evaluation/icc_shared_labels.py --truth_pref <TRUTH> --domain_pref <INPUT> --mask <mask> --gene_list <genes> \\
+  python paper/evaluation/icc_shared_labels.py --truth_pref <TRUTH> --domain_pref <INPUT> --mask <mask> --gene_list <genes> \\
       --labels <nmi/seed0/labels/original.pickle> --model hipt=pred:<qc>/ --model downsampled=observed:<INPUT> ... --out <dir>
 Writes <out>/icc_shared_labels_<pca>.tsv and <out>/icc_<pca>/<model>.npy. A model whose path does not exist is skipped (printed).
 """

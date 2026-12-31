@@ -1,6 +1,6 @@
 #!/bin/bash
 # Cross-sample / cross-section gene-level cosine similarity, on this node (CPU).
-#   bash downstream/cross_sample_cosine/run_cross_cosine.sh            [ONLY="<label> ..."]
+#   bash paper/cross_sample/run_cross_cosine.sh            [ONLY="<label> ..."]
 # For each target: the prediction folder is scored against the target's own observed data (evaluation/run_evaluation.sh,
 # truth = <target>/inputs/), on the top N genes by total observed counts of the target (revision 1: 300 Visium HD,
 # 20 standard Xenium, 50 Xenium 5K). The reported number is the median over genes of Cosine_truthpos (superpixels with
@@ -8,7 +8,7 @@
 # Writes data_revision2/downstream/cross_sample_cosine/<label>/ (run_evaluation output) and summary.tsv beside them.
 # Submit: bsub -q mingyao_normal -n 8 -R "rusage[mem=96000]" -M 96000 -o <log> "bash ..."
 set -euo pipefail
-ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
 R2=/project/pixel2gene/data_revision2
 OUTR=${R2}/downstream/cross_sample_cosine
 # label  target  prediction folder (relative to target)  N genes  revision 1 median

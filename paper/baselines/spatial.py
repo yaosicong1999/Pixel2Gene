@@ -18,7 +18,7 @@ output folders and the default device differ.
 Output: <out_root>/run_gaussian_<8 x sigma>um/, <out_root>/run_spatialknn_k<k>/, <out_root>/run_constant/ (common.py).
 
 usage (baselines/run_baselines.sh):
-  python baselines/spatial.py --pref <INPUT> --mask <PREP>mask-small-locs.png --genes <PREP>gene-names.txt \\
+  python paper/baselines/spatial.py --pref <INPUT> --mask <PREP>mask-small-locs.png --genes <PREP>gene-names.txt \\
       --out_root <OUT_ROOT> --gaussian 1 2 4 --knn 9 25 49 --constant
 """
 import argparse

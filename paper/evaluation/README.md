@@ -17,10 +17,10 @@ the config's `INPUT` counts) on one node (CPU).
   changing the genes, the truth or the mask.
 
 ```bash
-CONFIG=<config> PREP=<preprocessed folder> RUNS="<folder> ... downsampled" bash evaluation/run_evaluation.sh
-CONFIG=<config> PREP=<preprocessed folder> RUNS="..." TRUTH_DIR=<full-depth folder> N_EVAL_HEG=300 N_EVAL_HVG=300 NMI=1 bash evaluation/run_evaluation.sh
+CONFIG=<config> PREP=<preprocessed folder> RUNS="<folder> ... downsampled" bash paper/evaluation/run_evaluation.sh
+CONFIG=<config> PREP=<preprocessed folder> RUNS="..." TRUTH_DIR=<full-depth folder> N_EVAL_HEG=300 N_EVAL_HVG=300 NMI=1 bash paper/evaluation/run_evaluation.sh
 bsub -q mingyao_normal -n 8 -R "span[hosts=1] rusage[mem=32000]" -o evaluation.%J.out -e evaluation.%J.err \
-    "CONFIG=<config> PREP=<preprocessed folder> RUNS='<folder> ... downsampled' TRUTH_DIR=<full-depth folder> bash evaluation/run_evaluation.sh"
+    "CONFIG=<config> PREP=<preprocessed folder> RUNS='<folder> ... downsampled' TRUTH_DIR=<full-depth folder> bash paper/evaluation/run_evaluation.sh"
 ```
 
 Settings from the environment: `RUNS`, `NAMES`, `TRUTH_DIR`, `PREP`, `EVAL_GENES_FILE`, `N_EVAL_HEG`, `N_EVAL_HVG`,

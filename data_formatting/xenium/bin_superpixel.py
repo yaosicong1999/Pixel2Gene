@@ -285,7 +285,9 @@ def main():
     2. H&E image is NOT aligned with one layer of morphology.ome.tif file, but registration is done, we have both stage_to_morph.txt and morphology_to_he.txt files for H&E transformation.
     3. H&E image is NOT aligned with one layer of morphology.ome.tif file, but we have a xxx_he_imagealignment.csv for H&E transformation.
     '''
-    data_dir = "/Users/sicongy/data/xenium/human_lung_cancer_xenium_v1/"
+    if len(sys.argv) != 2:
+        sys.exit('usage: python bin_superpixel.py <Xenium output folder>  (with extras/)')
+    data_dir = sys.argv[1].rstrip('/') + '/'
     method = "transcript"
 
     with tifffile.TiffFile(data_dir +"/extras/he-raw.ome.tif") as tif:

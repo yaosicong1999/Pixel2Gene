@@ -27,7 +27,7 @@ Fields of a 'vit_tile' entry (generic code: features/vit_tile.py, features/tilin
 Adding another ViT foundation model = one 'vit_tile' entry (the model must return CLS + patch tokens from
 forward_features, after its final norm).
 
-Weights: all under WEIGHTS_DIR = scripts/weights/{hipt,uni,virchow2}/ (not in git; layout in weights/README.md), or the folder in the
+Weights: all under WEIGHTS_DIR = weights/{hipt,uni,virchow2}/ (not in git; layout in weights/README.md), or the folder in the
 environment variable P2G_WEIGHTS."""
 import os
 

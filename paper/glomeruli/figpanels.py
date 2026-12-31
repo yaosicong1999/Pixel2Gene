@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [os.path.join(HERE, 'fig4'), HERE]
+sys.path.insert(0, HERE)
 import fig4_common as f4  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None

@@ -7,7 +7,7 @@ paths in its runs.jsonl). --replace OLD=NEW rewrites path prefixes of folders th
 must exist). Pooling: blocks of s x s superpixels summed (pool_matrix of shared/plot_comparison_downsampled_xenium.py,
 a block with any undefined superpixel is undefined); the grid is cropped to a multiple of s first.
 usage:
-  python evaluation/moran_multiscale.py --eval_dir <evaluation/> --names downsampled hipt sprod \\
+  python paper/evaluation/moran_multiscale.py --eval_dir <evaluation/> --names downsampled hipt sprod \\
       [--replace /project/pixel2gene/data_revision2/CRC-P2-downsampled/=/project/pixel2gene/data_revision2/ACTIVE/CRC-P2-downsampled/]
 Writes <eval_dir>/moran_multiscale/per_gene_<name>.tsv (columns MoranI_8um, MoranI_16um, MoranI_32um; plus the other
 per-gene metrics of score_per_gene.py), original included.

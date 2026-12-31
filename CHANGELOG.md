@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.1: new folder layout
+
+- `scripts/` is gone: the pipeline (`core/`, `demo/`, `uncertainty_quantification/`, `env/`, `weights/`, `tools/`, `docs/`,
+  `run_pixel2gene.sh`) is at the top of the repository, the analyses of the manuscript are in `paper/`. The entries below
+  use the old paths. `format_visiumHD/` and `format_xenium/` are now `data_formatting/{visium_hd,xenium}/`; the example
+  data are in `demo/example/CRC-P2/`, with a config.
+- Fixed: `cross_sample_baselines.py` could not find its modules; the `data_formatting/` scripts take the data folder as an
+  argument; the jobs in `paper/post_xenium_visium_hd/` run from the repository (`P2G_REPO`).
+- Fixed: `tools/collect_run_metrics.py` added up the times of a step that was run more than once into the same log. It now
+  gives the mean per run (column `n_runs`).
+- Removed: `config/run.example.sh` (options that no longer exist), `docs/moved_files.tsv`, `docs/preprocessing_flow_fig2.md`.
+
 ## 2026-12-22: `main_figs/` archived, figure scripts go to `figures/`
 
 - `main_figs/` moved to `figures/archive/main_figs/`: it reproduces the revision 1 Fig. 2 and Supp. Fig. 2a from the

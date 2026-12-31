@@ -15,7 +15,7 @@ every model undefined for that gene. Metrics: Pearson, Spearman (NaN for a const
 
 Models: the 13 rows of Table R1-1 (HIPT, downsampled input, constant, gaussian 8/16/32 um, spatial kNN 9/25/49,
 histology kNN 10/50/100, Sprod) from the dataset folder.
-usage: python evaluation/norm_sensitivity.py <dataset folder> <out folder> [--genes N] [--workers W]
+usage: python paper/evaluation/norm_sensitivity.py <dataset folder> <out folder> [--genes N] [--workers W]
 Writes <out>per_gene_norms.tsv.gz, ranks.tsv (median per model / normalisation / scoring and rank, 1 = best),
 hipt_ranks.tsv (one row per normalisation, N1 first), corr_change_vs_N1.tsv (per normalisation, metric and scoring: the
 largest change of a gene's Pearson / Spearman relative to N1 and how many genes change by > 1e-6),

@@ -18,7 +18,7 @@ Only the enhanced matrix changes: `DE_PRED` (default
 sampled at the same superpixels. The old enhanced matrix was
 `fuduan_data/P11_full/P11_predict_hipt_raw/filter_he_qc` (full section predicted by the model trained on P11).
 
-## Steps (`run_de_edge_core.sh`, run from `scripts/`)
+## Steps (`run_de_edge_core.sh`, run from the repository root)
 1. `STEP=check` — no job; prints the config, the P11 prediction folders found, grid shapes, gene coverage,
    partition counts (2,000 per ℓ) and the old task folders. Submit only if it ends with `ALL OK`.
 2. default — submits `prep` (new enhanced cache + per-gene Pearson old vs new enhanced), a job array with one

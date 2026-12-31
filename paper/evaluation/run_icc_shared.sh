@@ -3,7 +3,7 @@
 # (evaluation/icc_shared_labels.py), for the CRC-P2-downsampled evaluation of evaluation/run_evaluation.sh (NMI=1).
 # Same genes (<E>/eval-gene-names.txt), truth, domain and mask as that run; labels <E>/nmi/seed0/labels/original.pickle
 # (seeds 1-4 reuse them). Models whose folder is missing are skipped and printed. Both PCA choices are written.
-#   D=<dataset folder> TRUTH=<inputs_original/ prefix> [E=<evaluation folder>] [MASK=<mask png>] [OUT=<dir>] bash evaluation/run_icc_shared.sh
+#   D=<dataset folder> TRUTH=<inputs_original/ prefix> [E=<evaluation folder>] [MASK=<mask png>] [OUT=<dir>] bash paper/evaluation/run_icc_shared.sh
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 D=${D:?set D: dataset folder}; D=${D%/}
@@ -15,11 +15,11 @@ if [ -z "${MASK:-}" ]; then
     for m in "${D}/run/mask-small-locs_hs.png" "${D}/preprocess/mask-small-locs_hs.png"; do [ -f "${m}" ] && { MASK=${m}; break; }; done
 fi
 MASK=${MASK:?set MASK: no mask under D/run or D/preprocess}
-CONFIG=${CONFIG:-${D}/config.sh}; [ -f "${CONFIG}" ] || CONFIG=${ROOT}/demo/config.sh
+CONFIG=${CONFIG:-${D}/config.sh}; [ -f "${CONFIG}" ] || CONFIG=${ROOT}/../demo/config.sh
 _D=${D}; _E=${E}; _B=${B}; _M=${MASK}; _O=${OUT}; _T=${TRUTH}    # the config may set its own names; keep ours
 set +u; source "${CONFIG}"; source "${CONDA_SH}"; conda activate "${CONDA_ENV}"; set -u
 D=${_D}; E=${_E}; B=${_B}; MASK=${_M}; OUT=${_O}; TRUTH=${_T}
-set -a; source "${ROOT}/core/repro_config.sh"; set +a
+set -a; source "${ROOT}/../core/repro_config.sh"; set +a
 export OMP_NUM_THREADS=${P2G_THREADS} OPENBLAS_NUM_THREADS=${P2G_THREADS} MKL_NUM_THREADS=${P2G_THREADS} NUMEXPR_NUM_THREADS=${P2G_THREADS}
 cd "${ROOT}"
 pred() {  # first existing qc_predict_<enc>/qc/ under run/ or in_sample/

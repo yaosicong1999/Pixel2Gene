@@ -1,28 +1,10 @@
-# Pixel2Gene analysis scripts
-
-## Layout
-
-| folder | content |
-|---|---|
-| `core/` | the pipeline, flat: preprocessing steps and `preprocess_pipeline.sh`, feature extraction (`extract_features.py`, `features/`), training, prediction and combine (`impute_*.py`, `run_*_kfolds.sh`, `combine_kfolds.py`), the negative-binomial option, the modules these import (`utils.py`, `image.py`, ...), `repro_config.sh`/`.py`, `run_with_metrics.sh`, the environment checks, the vendored `HistoSweep/` |
-| `demo/` | `config.sh` (one dataset's settings), the step scripts `preprocess.sh`, `train.sh`, `predict.sh`, `submit_lsf.sh`, and `uncertainty.py` (downstream) |
-| `uncertainty_quantification/` | per-location uncertainty of the predictions (conformal p-values from the out-of-fold predictions; method `docs/uncertainty_methods.md`), run by `demo/uncertainty.py` |
-| `env/` | the environment lock files and the installer |
-| `config/` | `pythonpath.sh`; `run.example.sh` (the config of `run_pixel2gene.sh`) |
-| `tools/` | `check_run_inputs.py`, `collect_run_metrics.py` (compute cost from the logs) |
-| `docs/` | pipeline flow descriptions, methods notes |
-| `ablation/`, `downstream/`, `figures/`, `evaluation/`, `baselines/`, `shared/`, `archive/` | analyses of the revised manuscript and the modules they import (last section) |
-| `simulation/` | `downsampling.py` (downsampling benchmark) |
-
-Scripts in `core/` import only from their own folder; the wrappers call them by name from there (`cd core/`). Other
-scripts also import modules of `core/` and `shared/`: their launchers source `config/pythonpath.sh`, which sets
-`PYTHONPATH` to these two folders. To run one by hand, `source config/pythonpath.sh` first.
+# Environment, reproducibility and encoders
 
 ## Environment and reproducibility
 
 The revision analyses run in the conda env `pixel2gene` (linux-64, Python 3.8.19, PyTorch 2.4.1, CUDA 12.4): reproducible on one machine with this environment; BLAS = OpenBLAS 0.3.20, threads = 96 (OpenMP 48 in steps that import PyTorch). The same machine, this environment and `core/repro_config.sh` give identical outputs. Variability across BLAS libraries, thread counts or hosts is not covered.
 
-Preprocessing: `demo/preprocess.sh` is the standard pipeline (`docs/preprocessing_flow.md`); `core/preprocess_pipeline.sh` runs it in place on a prefix. `figures/archive/main_figs/fig2/preprocess_pipeline_fig2.sh` is the Fig. 2 configuration, kept for the record (`docs/preprocessing_flow_fig2.md`).
+Preprocessing: `demo/preprocess.sh` is the standard pipeline (`docs/preprocessing_flow.md`); `core/preprocess_pipeline.sh` runs it in place on a prefix.
 
 ### Install
 
@@ -66,7 +48,7 @@ differences. Both solves were checked with micromamba for their platform (2026-1
 - **macOS with an Intel conda on Apple silicon** (it runs under Rosetta and reports macOS 10.16, so the solve fails):
   `CONDA_SUBDIR=osx-arm64 CONDA_OVERRIDE_OSX=$(sw_vers -productVersion) conda env create -f env/environment.macos-arm64.yml`,
   then `conda activate pixel2gene && conda config --env --set subdir osx-arm64`. An arm64 Miniforge avoids this.
-- **Windows:** the driver scripts (`run_pixel2gene.sh`, `demo/*.sh`, `baselines/`, `evaluation/`) are bash; run them
+- **Windows:** the driver scripts (`run_pixel2gene.sh`, `demo/*.sh`, `paper/`) are bash; run them
   from Git Bash, or use WSL2 with the lock.
 - On macOS's default shell (zsh), `#` starts a comment only after `setopt interactivecomments`.
 
@@ -106,7 +88,7 @@ In addition, each step pins the thread pools of its own process after all its im
 | `preprocess_generate_kfold_masks_from_mask.py` (folds) | 96 | 96 | — | — |
 | `impute_filter_train.py` (training) | 96 | 48 | 48 | scikit-image GNU OpenMP 96; opencv OpenBLAS 1 |
 
-Where torch is imported, it sets the shared LLVM OpenMP pool to its own intra-op count, 48 (transgene2's physical cores). This is why the torch-importing steps run OpenMP at 48. `pin_threads()` gives torch the same count before pinning the pools, so that torch's lazy initialisation cannot change it later. The Fig. 2 configuration (`preprocess_pipeline_fig2.sh`) pins its steps by the same rule: `cluster_hist.py` and `extract_features.py` at 48, `dist_superpixel.py` at 96, and `select_genes_heg.py` with OpenBLAS only.
+Where torch is imported, it sets the shared LLVM OpenMP pool to its own intra-op count, 48 (transgene2's physical cores). This is why the torch-importing steps run OpenMP at 48. `pin_threads()` gives torch the same count before pinning the pools, so that torch's lazy initialisation cannot change it later.
 
 The effective pools of every step are logged in the `threads` column of `preprocess_log.tsv` and of `training_log.tsv`.
 
@@ -164,31 +146,3 @@ bash demo/submit_lsf.sh             # the same as chained LSF jobs (or: bash run
 The steps are plain scripts in `demo/` (`preprocess.sh`, `train.sh`, `predict.sh`); see `demo/README.md`.
 Per-location uncertainty, after the combine: `python demo/uncertainty.py` (`uncertainty_quantification/README.md`).
 `core/preprocess_pipeline.sh <prefix> [override.sh]` runs the preprocessing in place on a prefix.
-
-## Revised manuscript: where each analysis is
-
-| analysis | code |
-|---|---|
-| pipeline: preprocessing, training, prediction, uncertainty, example | `run_pixel2gene.sh`, `core/`, `demo/`, `uncertainty_quantification/` |
-| feature encoders HIPT, UNI, Virchow2 | `core/features/`; weights: `weights/README.md` |
-| negative-binomial training objective (option) | `core/revision_impute_filter_{train,predict}_nb.py`, `core/run_{train,predict}_kfolds_nb.sh` (`LOSS=nb` in `demo/train.sh`) |
-| downsampling benchmark and baselines | `simulation/`, `baselines/`, `evaluation/` |
-| matched-size quality-filtering ablations | `ablation/setup_qc_ablation.sh` (arms), `core/preprocess_random_matched_mask.py`, `ablation/qc_xenium_stripe/`, `ablation/qc_cosmx_fov/`; scores: `evaluation/run_evaluation.sh` |
-| post-Xenium Visium HD evaluation | `archive/revision_round1_analyses/post_Xenium_Visium_HD_evaluation/` (as run) |
-| edge–core differential expression | `downstream/de_edge_core/` (spatial permutation test; Fig. 4g–i, Supplementary Fig. 9) |
-| glomerular morphometry | `figures/fig5/glomeruli_morphometry.py` (with the modules of `figures/` it imports) |
-| cross-sample predictions (CRC, LUAD, breast cancer) | `downstream/cross_sample_cosine/` (`run_cross_cosine.sh`, `cross_sample_eval.py`), `evaluation/cross_sample_baselines.py` |
-
-`archive/revision_round1_analyses/` holds scripts of the first revision, unchanged except for home-folder paths.
-Default arguments and the LSF launchers use the folder layout of our cluster (`/project/pixel2gene/...`); pass your own
-folders as arguments (`--root`, `--out`, ...) or edit the launcher's variables.
-
-**Models.** All models were retrained with the final configuration for this revision (300 epochs; 600 for the two
-CosMx kidney sections). The exception is the comparison with the pathologists' annotations in CRC and LUAD
-(Figs. 6a,c and 7a,b, Supplementary Figs. 16–19), which keeps the clusters and scores of the previous version and its
-models; the CRC tissue clusters there were computed with GPU-accelerated k-means (RAPIDS cuML) because of the large
-number of superpixels.
-
-**Data not in this repository.** The datasets are listed under Data Availability in the manuscript; the LUAD Visium
-sections and the pathologists' annotations are not public. Encoder weights: `weights/README.md`. The quality-control masks are made by the
-pipeline (`core/preprocess_pipeline.sh`) from the H&E image and the counts.

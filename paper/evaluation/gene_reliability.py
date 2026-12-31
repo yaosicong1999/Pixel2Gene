@@ -28,7 +28,7 @@ fold), oof_genes.txt, ensemble_check.tsv, gene_reliability.tsv, reliability_vs_a
 (--named genes: percentiles and scores), info.json.
 With --reuse_oof an existing <out>/oof_predictions.npy is used and the fold maps are not read (no check).
 
-usage: python evaluation/gene_reliability.py --run <dataset>/run/ --oof_preds <dataset>/evaluation_reliability/oof_preds/ \\
+usage: python paper/evaluation/gene_reliability.py --run <dataset>/run/ --oof_preds <dataset>/evaluation_reliability/oof_preds/ \\
          --ensemble <dataset>/run/qc_predict_hipt/qc/ --eval <dataset>/evaluation_allgenes/ --out <dataset>/evaluation_reliability/ \\
          [--named IGHM,SPP1,MGP,...] [--workers 16]
 """
@@ -43,7 +43,7 @@ import numpy as np
 import pandas as pd
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-for _p in ('core', 'evaluation'):
+for _p in ('../core', 'evaluation'):
     if os.path.join(REPO, _p) not in sys.path:
         sys.path.insert(0, os.path.join(REPO, _p))
 from utils import load_mask, read_lines  # noqa: E402  (core/)

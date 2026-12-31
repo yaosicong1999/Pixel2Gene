@@ -13,7 +13,7 @@ Pixel2Gene cross-sample prediction next to two predictors that know nothing abou
   insample  (reference, where <target>/in_sample/qc_predict_*/qc/oof/ exists) the target's own in-sample model,
             out-of-fold predictions (each superpixel predicted by the fold that did not train on it).
 
-Superpixels (domain "full"): as evaluation/score_per_gene.py, so p2g reproduces downstream/cross_sample_cosine: 16-px
+Superpixels (domain "full"): as evaluation/score_per_gene.py, so p2g reproduces run_cross_cosine.sh: 16-px
 (8 um) superpixels of <target>/preprocess/mask-small-locs_hs.png that hold exactly one bin of the target's observed
 data (truth = <target>/inputs/, or <target>/preprocess/ when inputs/ holds only raw-scale locs). Domain "oof": the
 "full" superpixels that also have an in-sample out-of-fold prediction; every predictor is scored there again, so the
@@ -45,7 +45,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'baselines'))
 import common as bc  # noqa: E402  (load_mask, load_bins, load_counts, md5, read_lines; FACTOR 16)
 

@@ -132,7 +132,9 @@ def nucleus_transform(in_dir, he_ome_matched=False, scale=None, save=False):
 
 
 def main():
-    data_dir = "/Users/sicongy/data/xenium/human_lung_cancer_xenium_v1/"
+    if len(sys.argv) != 2:
+        sys.exit('usage: python coord_he_alignment.py <Xenium output folder>  (with extras/)')
+    data_dir = sys.argv[1].rstrip('/') + '/'
     '''
     This .py file is used to bin Xenium transcripts/cells based on certain H&E square grids (in H&E image pixels).
     Hence, a proper alignment is a must.

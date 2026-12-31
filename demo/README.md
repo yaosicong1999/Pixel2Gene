@@ -18,7 +18,7 @@ Every script reads `CONFIG` (default `demo/config.sh`); `FOLDS` and `ENCODER` ca
 Logs: preprocessing in `preprocess/logs/`, every other step in `<mode>/logs/` (see Outputs).
 
 Before the first run, install the environment (`../README.md`, Install) and check it with `python core/check_env.py`.
-Run all commands below from `scripts/`.
+Run all commands below from the repository root.
 
 ## Step 1. Data folder
 
@@ -129,7 +129,7 @@ CONFIG=<DATA>/config.sh FOLDS=0 bash demo/train.sh                   # debug one
 The step scripts skip work that is already done (fold models, fold predictions), so a failed run can be restarted
 with the same command.
 
-Results are identical across runs only on the same machine with the same environment (`../README.md`, Environment
+Results are identical across runs only on the same machine with the same environment (`../docs/reproducibility.md`, Environment
 and reproducibility).
 
 ## Step 4. Uncertainty (optional)
@@ -205,7 +205,7 @@ To submit all three at once, give step 3 `AFTER` with the source's train jobs an
 ## Example A: in-sample (Xenium CRC-P1)
 
 Goal: train on CRC-P1 and predict CRC-P1, with uncertainty. CRC-P1 is a Xenium sample (8 µm bins,
-`ST_TECH=imaging`). Run everything from `scripts/`.
+`ST_TECH=imaging`). Run everything from the repository root.
 
 ### A1. Make the dataset folder
 
@@ -263,7 +263,7 @@ grep -L "Successfully completed" $P1_DIR/preprocess/logs/*.out $P1_DIR/in_sample
 ## Example B: cross-sample (Xenium CRC-P2 -> CRC-P5)
 
 Goal: train models on CRC-P2, use them to predict CRC-P5, and test the CRC-P5 predictions against CRC-P5's own counts.
-Nothing is trained on CRC-P5. Both are Xenium samples. Run everything from `scripts/`.
+Nothing is trained on CRC-P5. Both are Xenium samples. Run everything from the repository root.
 
 ### B1. Make the two dataset folders
 

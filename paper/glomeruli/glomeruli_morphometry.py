@@ -16,7 +16,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import compare_clusterings as cc  # noqa: E402
 import figfont  # noqa: E402
 import figpanels as fp  # noqa: E402
@@ -38,7 +38,7 @@ def main():
     rows, per = [], []
     for s in NAMES:
         x = cc.image(np.load(f'{a.labels}/{s}_enhanced_seed0.npz'), a.method)
-        im = fp.read(f'{fp.HERE}/fig5/r1_panels/{s}_glomeruli.png').astype(int)
+        im = fp.read(f'{fp.HERE}/r1_panels/{s}_glomeruli.png').astype(int)
         old_g = ((im - GLOM) ** 2).sum(-1) < 100
         gr, gc, agree = fp.place(~(im >= 250).all(-1), x >= 0)
         assert agree > 0.95, 'the tissue mask does not fit the published glomeruli panel'

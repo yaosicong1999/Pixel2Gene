@@ -8,7 +8,7 @@ Per dataset (--dataset TAG=<dataset folder>, the layout of evaluation/plot_gene_
 Bins: 10 equal-count bins of x (genes sorted by x, ties by name, split as evenly as possible).
 Writes to --out: gain_vs_expression.{pdf,png} (one panel per dataset; the genes of --genes highlighted), gain_bins.tsv;
 prints the Spearman correlation of x and y per dataset.
-usage: python evaluation/plot_gain_vs_expression.py --dataset crc=<N> --dataset mb=<MB> --genes <gene_maps/genes.tsv> --out <OUT>
+usage: python paper/evaluation/plot_gain_vs_expression.py --dataset crc=<N> --dataset mb=<MB> --genes <gene_maps/genes.tsv> --out <OUT>
 """
 import argparse
 import os

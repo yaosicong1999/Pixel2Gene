@@ -3,7 +3,7 @@
 The cross-sample cosine of /project/pixel2gene/data_revision/claude_cosine_across_samples/ (run_all.sh, LSF job 48560524,
 Aug 14 2026) has no reference point. This script scores, for every pair of that run (its datasets.txt: target sample,
 prediction folder, mask, number of genes), with the ORIGINAL scoring code imported unchanged from
-/home/<user>/ssh_remote/pixel2gene_revision/scripts (revision_claude_comparison_metrics.calculate_selected,
+this folder and ../shared/ (revision_claude_comparison_metrics.calculate_selected,
 select_genes, filter_predicted; plot_comparison_downsampled_xenium.load_image_data, handle_locations; utils):
   pixel2gene  the existing cross-sample prediction (<pred_pref>cnts-super/<gene>.pickle)
   constant    one value per gene on the target slide: the gene's mean count per spot of the training sample (cosine
@@ -39,9 +39,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-OLD = '/home/<user>/ssh_remote/pixel2gene_revision/scripts'
 OLD_RUN = '/project/pixel2gene/data_revision/claude_cosine_across_samples/'
-sys.path.insert(0, OLD)
+_H = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [_H, os.path.join(_H, '..', 'shared'), os.path.join(_H, '..', '..', 'core')]
 from revision_claude_comparison_metrics import calculate_selected, select_genes, filter_predicted  # noqa: E402
 from plot_comparison_downsampled_xenium import load_image_data, handle_locations  # noqa: E402
 from utils import load_pickle, load_mask, load_tsv  # noqa: E402

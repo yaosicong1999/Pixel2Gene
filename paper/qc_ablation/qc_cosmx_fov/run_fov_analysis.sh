@@ -6,7 +6,7 @@
 #   contrast = (mean_unaffected - mean_affected) / (mean_unaffected + mean_affected), per gene, for each arm's
 #   prediction, the truth and the downsampled input; residual = contrast / contrast_observed and
 #   residual_excess = (contrast - contrast_truth) / (contrast_observed - contrast_truth) (stripe_bandcontrast.py).
-#   [ARMS="filter_p70 random_matched_p70"] bash ablation/qc_cosmx_fov/run_fov_analysis.sh
+#   [ARMS="filter_p70 random_matched_p70"] bash paper/qc_ablation/qc_cosmx_fov/run_fov_analysis.sh
 # Reads  data_revision2/ablation/qc_cosmx_fov/HK3039/{<arm>/,extras/downsampled_spots.txt}, truth cosmx/HK3039/inputs/.
 # Writes data_revision2/ablation/qc_cosmx_fov/HK3039/{extras/fov_p_i.pickle,results/{fovcontrast,accuracy}/}.
 # Run on a CPU node: bsub -q mingyao_normal -n 8 -R "rusage[mem=64000]" -M 64000 -o <log> "bash ...".
@@ -37,7 +37,7 @@ for arm in ${ARMS}; do
     runs+=(--run "${arm}=${q}"); dirs+=("${A}/${arm}/in_sample/")
 done
 echo "[$(date '+%F %T')] HK3039: residual FOV artefact of ${ARMS}"
-python "${ROOT}/ablation/qc_xenium_stripe/stripe_bandcontrast.py" --input_pref ${A}/${first}/preprocess/ --truth_pref ${TRUTH} \
+python "${ROOT}/qc_ablation/qc_xenium_stripe/stripe_bandcontrast.py" --input_pref ${A}/${first}/preprocess/ --truth_pref ${TRUTH} \
     --mask ${A}/${first}/preprocess/mask-small-locs_hs.png --p_i ${A}/extras/fov_p_i.pickle --p_i_order ${ORDER} \
     "${runs[@]}" --n_top 50 --out ${A}/results/fovcontrast/
 echo "[$(date '+%F %T')] HK3039: accuracy against the original counts"

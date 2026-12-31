@@ -23,7 +23,7 @@ run must be defined at every domain superpixel (the run stops otherwise), so all
 superpixels.
 
 usage (evaluation/run_evaluation.sh):
-  python evaluation/score_per_gene.py --input_pref <INPUT> [--truth_pref <TRUTH>] --mask <PREP>mask-small-locs_hs.png \\
+  python paper/evaluation/score_per_gene.py --input_pref <INPUT> [--truth_pref <TRUTH>] --mask <PREP>mask-small-locs_hs.png \\
       --genes <OUT>eval-gene-names.txt --out <OUT> --model <name>=pred:<folder>/ --model downsampled=observed:<INPUT>
 """
 import argparse
@@ -40,7 +40,7 @@ import pandas as pd
 from scipy import stats
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-for _p in ('shared', 'core', 'baselines'):           # common.py (baselines/), repro_config (core/), Moran's I (shared/)
+for _p in ('shared', '../core', 'baselines'):           # common.py (baselines/), repro_config (core/), Moran's I (shared/)
     if os.path.join(REPO, _p) not in sys.path:
         sys.path.insert(0, os.path.join(REPO, _p))
 import common as bc  # noqa: E402

@@ -9,7 +9,7 @@ evaluation domain. Per gene (evaluation genes):
      L_truth > 0 (median over genes);
 and per map (the 13 methods of norm_sensitivity.py): Pearson between its L and L_truth over the domain (NA if L is
 constant), next to its N6 median Pearson (truth > 0) and rank from <norm>/ranks.tsv.
-usage: python evaluation/n6_check.py <dataset folder> <out folder> [--norm <evaluation_norm folder>] [--genes N] [--workers W]
+usage: python paper/evaluation/n6_check.py <dataset folder> <out folder> [--norm <evaluation_norm folder>] [--genes N] [--workers W]
 Writes count_shares.tsv, n6_vs_inverse_library.tsv (per gene), library_size_corr.tsv, summary.tsv, params.json.
 """
 import argparse

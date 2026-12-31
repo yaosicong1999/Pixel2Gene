@@ -18,7 +18,7 @@ Per dataset (--dataset TAG=<dataset folder>, the layout of evaluation/plot_gain_
   allgenes_input_vs_hipt_summary.tsv
                       per dataset and scoring: genes, genes where the input is better, and the 20 genes with the
                       largest input - HIPT difference.
-usage: python evaluation/gain_tables.py --dataset crc=<CRC dataset> --dataset mb=<MB dataset> --out <folder>
+usage: python paper/evaluation/gain_tables.py --dataset crc=<CRC dataset> --dataset mb=<MB dataset> --out <folder>
 """
 import argparse
 import os

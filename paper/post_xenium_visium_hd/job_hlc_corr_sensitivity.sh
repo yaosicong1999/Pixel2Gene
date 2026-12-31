@@ -4,7 +4,7 @@
 #BSUB -e hlc_corr_sens.%J.error
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate pixel2gene
-cd $HOME/ssh_remote/pixel2gene_revision2/scripts
+cd "${P2G_REPO:?set P2G_REPO to the folder of this repository}/paper/post_xenium_visium_hd"; source ../pythonpath.sh
 SM=$HOME/data_revision/Xenium-HLC-stripe-multi
 python revision_claude_corr_stripe_sensitivity.py \
     --truth_dir ${SM}/before_stripe/ \

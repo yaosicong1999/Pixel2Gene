@@ -19,8 +19,8 @@ Rule 2 (accuracy quantiles): HIPT's per-gene Pearson (truth > 0) from per_gene_r
 the nearest free rank (the higher rank first on a tie). Labels "HIPT r P10" / "P50" / "P90".
 Per-gene Pearson values are read from the evaluation's per_gene_*.tsv, never recomputed.
 
-usage: python evaluation/plot_gene_maps.py select --dataset TAG=<dataset folder> ... --out <OUT>
-       python evaluation/plot_gene_maps.py plot   --dataset TAG=<dataset folder> ... --out <OUT>
+usage: python paper/evaluation/plot_gene_maps.py select --dataset TAG=<dataset folder> ... --out <OUT>
+       python paper/evaluation/plot_gene_maps.py plot   --dataset TAG=<dataset folder> ... --out <OUT>
 <dataset folder>: holds config-style layout inputs/, inputs_original/, run/, run_<baseline>/, run_sprod/, evaluation/.
 """
 import argparse

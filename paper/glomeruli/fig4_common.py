@@ -15,8 +15,8 @@ import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
-sys.path[:0] = [HERE, os.path.dirname(HERE), os.path.join(REPO, 'baselines'), os.path.join(REPO, 'core')]
+REPO = os.path.dirname(HERE)
+sys.path[:0] = [HERE, os.path.join(REPO, 'baselines'), os.path.join(REPO, '..', 'core')]
 K = 18
 _t = plt.get_cmap('tab20')
 RGB = np.array([_t((i // 10) + (i % 10) * 2)[:3] for i in range(20)])         # cmap_tab20 of core/visual.py

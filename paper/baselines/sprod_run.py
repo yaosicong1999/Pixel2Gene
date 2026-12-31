@@ -18,8 +18,8 @@ convert  <run>/denoised_stitched.txt (batch mode) -> <out_root>/run_sprod/cnts-s
          genes of the input: denoise.R builds the graph from positions and image features only).
 
 usage (baselines/run_baselines.sh):
-  python baselines/sprod_run.py prepare --pref <INPUT> --genes <genes> --mask <mask> --out <work>/input [--existing DIR ...]
-  python baselines/sprod_run.py convert --pref <INPUT> --genes <genes> --mask <mask> --run <work> --out_root <OUT_ROOT> [--existing DIR ...]
+  python paper/baselines/sprod_run.py prepare --pref <INPUT> --genes <genes> --mask <mask> --out <work>/input [--existing DIR ...]
+  python paper/baselines/sprod_run.py convert --pref <INPUT> --genes <genes> --mask <mask> --run <work> --out_root <OUT_ROOT> [--existing DIR ...]
 """
 import argparse
 import json

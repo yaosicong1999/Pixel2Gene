@@ -4,7 +4,7 @@
 #BSUB -e hlc_bc_top50e.%J.error
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate pixel2gene
-cd $HOME/ssh_remote/pixel2gene_revision2/scripts
+cd "${P2G_REPO:?set P2G_REPO to the folder of this repository}/paper/post_xenium_visium_hd"; source ../pythonpath.sh
 SM=$HOME/data_revision/Xenium-HLC-stripe-multi
 
 # 1) rank prediction-panel genes by mean PRE-SIMULATION expression -> top 50
@@ -12,7 +12,7 @@ python - <<'PY'
 import numpy as np, pickle, os
 from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
-SM="$HOME/data_revision/Xenium-HLC-stripe-multi"
+SM=os.path.expandvars("$HOME/data_revision/Xenium-HLC-stripe-multi")
 panel=[g.strip() for g in open(f"{SM}/exp1-p90_self_predict_hipt_raw/exp1-p90/predict-gene-names.txt") if g.strip()]
 mask=np.array(Image.open(f"{SM}/mask-small-hs.png")); mask=(mask[...,0] if mask.ndim==3 else mask)>0
 means={}
@@ -46,8 +46,9 @@ python revision_claude_stripe_bandcontrast.py \
 
 # 3) sanity check: observed contrast sign + truth baseline
 python - <<'PY'
+import os
 import pandas as pd
-SM="$HOME/data_revision/Xenium-HLC-stripe-multi"
+SM=os.path.expandvars("$HOME/data_revision/Xenium-HLC-stripe-multi")
 df=pd.read_csv(f"{SM}/stripe_bandcontrast_top50expr/band_contrast_per_gene.csv")
 obs=df[df.source=="observed"].contrast.dropna()
 tru=df[df.source=="truth"].contrast.dropna()

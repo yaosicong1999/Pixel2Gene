@@ -1,8 +1,8 @@
 #!/bin/bash
-# LUAD P11 edge-core DE on the retrained prediction. Run from scripts/:
-#   STEP=check   bash downstream/de_edge_core/run_de_edge_core.sh   # paths / grids / genes only, no job
-#   bash downstream/de_edge_core/run_de_edge_core.sh                # submit prep -> task array -> summary
-#   STEP=summary bash downstream/de_edge_core/run_de_edge_core.sh   # resubmit only the summary
+# LUAD P11 edge-core DE on the retrained prediction. Run from the repository root:
+#   STEP=check   bash paper/de_edge_core/run_de_edge_core.sh   # paths / grids / genes only, no job
+#   bash paper/de_edge_core/run_de_edge_core.sh                # submit prep -> task array -> summary
+#   STEP=summary bash paper/de_edge_core/run_de_edge_core.sh   # resubmit only the summary
 # Overrides: DE_PRED (prediction qc/ folder), DE_OUT (output folder).
 # DE_SAMPLE=P24: LUAD P24 (Supplementary Fig. 6), output downstream/de_edge_core_P24; also generates GRF seeds 500-1999.
 set -euo pipefail

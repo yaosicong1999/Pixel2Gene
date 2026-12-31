@@ -4,7 +4,7 @@
 - Location: every script named here is in `core/` (layout: README).
 - Environment: `pixel2gene`.
 - Platform type (required): `ST_TECH=sequencing` (Visium HD and other sequencing-based ST) or `ST_TECH=imaging` (Xenium and other imaging-based ST), in the override file or the environment. It sets the QC percentile: 30 for sequencing (keep the top 70% of each QC cluster), 70 for imaging (keep the top 30%). There is no default: the pipeline stops before its first step if `ST_TECH` is unset, unless `QC_UMI_PERCENTILE` is given explicitly. An explicit `QC_UMI_PERCENTILE` overrides the `ST_TECH` value. `ST_TECH`, the percentile and its source (`ST_TECH` or `explicit`) are recorded in the parameters of the `settings` and `qcmask` rows of the log.
-- Configuration: the revision's standard preprocessing (exp1 logic). It is not meant to match Fig. 2, whose configuration is `preprocess_pipeline_fig2.sh` (`docs/preprocessing_flow_fig2.md`).
+- Configuration: the revision's standard preprocessing (exp1 logic).
 - Settings: every value comes from `repro_config.sh` and is passed explicitly on the step's command line.
 - Logging (since 2026-11-25): each step's output in `LOGDIR` (`demo/config.sh`); for `core/preprocess_pipeline.sh`, `<prefix>preprocess_logs/`. Until 2026-11-25 each step appended a row to `<prefix>preprocess_log.tsv` (tag `pre-cleanup-r2`).
 

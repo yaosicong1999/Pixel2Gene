@@ -126,7 +126,7 @@ def get_embeddings(img, pretrained=True, device='cuda'):
 
     model256_path, model4k_path = None, None
     if pretrained:
-        from features.registry import ENCODERS      # scripts/weights/hipt/ (was core/vit_checkpoints/)
+        from features.registry import ENCODERS      # weights/hipt/ (was core/vit_checkpoints/)
         model256_path, model4k_path = ENCODERS['hipt']['weights']
     model = HIPT_4K(
             model256_path=model256_path,

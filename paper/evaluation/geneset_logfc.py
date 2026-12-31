@@ -20,7 +20,7 @@ Per method other than original and per expression third (and all genes), against
                                      original (largest log2FC within the third), mean and median over clusters.
 Writes to --out: log2fc_<method>.tsv (genes x clusters), cluster_sizes.tsv, summary.tsv, marker_overlap.tsv
 (per method, third and cluster), params.json.
-usage: python evaluation/geneset_logfc.py --labels <ALL/ref_same/seed0/labels/original.pickle> --genes <ALL/genes.txt>
+usage: python paper/evaluation/geneset_logfc.py --labels <ALL/ref_same/seed0/labels/original.pickle> --genes <ALL/genes.txt>
          --groups <evaluation_allgenes/predictability/per_gene.tsv> --truth_pref <inputs_original/X-> --input_pref <inputs/>
          --mask <run/mask-small-locs_hs.png> --model run_hipt=<run/qc_predict_hipt/qc/> --model run_gaussian_8um=<run_gaussian_8um/>
          --out <dataset>/evaluation_genesets/logfc/

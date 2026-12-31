@@ -1,7 +1,7 @@
 #!/bin/bash
 # evaluation/run_evaluation.sh: score prediction folders on this node (CPU); with or without a truth
 # (evaluation/README.md).
-#   CONFIG=<config> PREP=<preprocessed folder> RUNS="<folder> ... downsampled" [TRUTH_DIR=<folder>] bash evaluation/run_evaluation.sh
+#   CONFIG=<config> PREP=<preprocessed folder> RUNS="<folder> ... downsampled" [TRUTH_DIR=<folder>] bash paper/evaluation/run_evaluation.sh
 # RUNS: folders holding cnts-super/<gene>.pickle (baselines/ run_* folders), Pixel2Gene work folders (their
 #       qc_predict_*/qc/ is scored), or "downsampled" (the config's INPUT counts). NAMES: optional labels, same order
 #       (default: the folder names).
@@ -17,7 +17,7 @@
 #       paired.tsv, nmi/. A run whose per_gene file exists is skipped.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-CONFIG=${CONFIG:-${ROOT}/demo/config.sh}
+CONFIG=${CONFIG:-${ROOT}/../demo/config.sh}
 source "${CONFIG}"
 PREP=${PREP:-${S}}                                       # preprocessed folder: the tissue mask
 PREP=${PREP%/}/
@@ -33,7 +33,7 @@ N_EVAL_HVG=${N_EVAL_HVG:-}                               # ... plus top N by var
 NMI=${NMI:-0}                                            # 1 (and a truth): NMI, Fig. 2c clustering, k = 15, 5 seeds
 WORKERS=${WORKERS:-8}
 set +u; source "${CONDA_SH}"; conda activate "${CONDA_ENV}"; set -u
-set -a; source "${ROOT}/core/repro_config.sh"; set +a
+set -a; source "${ROOT}/../core/repro_config.sh"; set +a
 export OMP_NUM_THREADS=${P2G_THREADS} OPENBLAS_NUM_THREADS=${P2G_THREADS} MKL_NUM_THREADS=${P2G_THREADS} NUMEXPR_NUM_THREADS=${P2G_THREADS}
 export PYTHONHASHSEED MPLBACKEND=Agg
 cd "${ROOT}"

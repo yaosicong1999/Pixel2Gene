@@ -1,10 +1,21 @@
 .idea/
 *.iml
-
-# local revision work: data, figures and staging, never committed
-revision1/
-revision2/
+.DS_Store
 .claude/
 __pycache__/
 *.pyc
-.DS_Store
+
+# local revision work: data, figures and staging, never committed
+/revision1/
+/revision2/
+
+# encoder weights (weights/README.md)
+/weights/*
+!/weights/README.md
+vit_checkpoints/
+
+# run outputs
+logs/
+/demo/example/*/preprocess/
+/demo/example/*/in_sample/
+/demo/example/*/cross_sample/

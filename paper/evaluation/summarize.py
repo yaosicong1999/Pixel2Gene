@@ -9,7 +9,7 @@ original-data labels (a run named *constant* is not clustered: NMI 0 by construc
 paired.tsv (only with a truth), one row per run other than the reference: per metric and scoring, the share of genes
 where the run beats the reference (strictly; ties not won), the ties, and the paired two-sided Wilcoxon p (zero
 differences removed). Moran's I gets no paired test.
-usage: python evaluation/summarize.py --out OUT --genes GENES --names n1 n2 ... [--reference n1] [--nmi_dir OUT/nmi]
+usage: python paper/evaluation/summarize.py --out OUT --genes GENES --names n1 n2 ... [--reference n1] [--nmi_dir OUT/nmi]
 """
 import argparse
 import os

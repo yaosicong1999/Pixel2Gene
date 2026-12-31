@@ -1,4 +1,4 @@
-"""Check that the active conda env satisfies the reproducibility contract (README.md).
+"""Check that the active conda env satisfies the reproducibility contract (docs/reproducibility.md).
 
     python check_env.py            # exit 1 on any failure
 

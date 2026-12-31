@@ -14,10 +14,10 @@ code (tag `r2-crcp2d-benchmark`) with the same computation; only paths, output f
 observed bin as reference instead of each fold's training bins.
 
 ```bash
-CONFIG=<config> PREP=<preprocessed folder> bash baselines/run_baselines.sh
-METHODS=gaussian bash baselines/run_baselines.sh
+CONFIG=<config> PREP=<preprocessed folder> bash paper/baselines/run_baselines.sh
+METHODS=gaussian bash paper/baselines/run_baselines.sh
 bsub -q mingyao_normal -n 8 -R "span[hosts=1] rusage[mem=100000]" -o baselines.%J.out -e baselines.%J.err \
-    "CONFIG=<config> PREP=<preprocessed folder> bash baselines/run_baselines.sh"
+    "CONFIG=<config> PREP=<preprocessed folder> bash paper/baselines/run_baselines.sh"
 ```
 
 Memory: histology kNN dominates. On CRC-P2-downsampled (about 665,000 tissue superpixels) it used 28 GB with 544

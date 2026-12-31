@@ -4,12 +4,15 @@ import numpy as np
 from PIL import Image
 import pandas as pd
 import os
+import sys
 import shutil
 import tifffile
 import xml.etree.ElementTree as ET
 Image.MAX_IMAGE_PIXELS = None
 
-data_dir = "/Users/sicongy/data/xenium/human_lung_cancer_xenium_v1/"
+if len(sys.argv) != 2:
+    sys.exit('usage: python format_xenium_binned_data.py <Xenium output folder>  (with extras/)')
+data_dir = sys.argv[1].rstrip('/') + '/'
 with tifffile.TiffFile(data_dir + "/extras/he-raw.ome.tif") as tif:
     ome_metadata = tif.ome_metadata
 del tif
@@ -28,40 +31,6 @@ os.makedirs(out_dir, exist_ok=True)
 method = "transcript"
 
 
-'''
-## old version
-data_dir = "/Users/sicongy/data/xenium/human_artery/P4_D/"
-stage_to_morph = np.loadtxt(data_dir + "extras/stage_to_morph.txt", delimiter=',')
-morphology_to_he = np.loadtxt(data_dir + "extras/morphology_to_he.txt", delimiter=',')
-T = morphology_to_he @ stage_to_morph  # or just use T1 if only one matrix
-
-# Extract scaling from transformation matrix
-scale_x = np.linalg.norm(T[0, :2])
-scale_y = np.linalg.norm(T[1, :2])
-microns_per_pixel_x = 1 / scale_x
-microns_per_pixel_y = 1 / scale_y
-microns_per_pixel = (microns_per_pixel_x + microns_per_pixel_y) / 2
-
-print(f"Microns per pixel (x): {microns_per_pixel_x:.4f}")
-print(f"Microns per pixel (y): {microns_per_pixel_y:.4f}")
-print(f"Average microns per pixel: {microns_per_pixel:.4f}")
-
-data_dir = "/Users/sicongy/data/xenium/human_artery/P4_H/"
-stage_to_morph = np.loadtxt(data_dir + "extras/stage_to_morph.txt", delimiter=',')
-morphology_to_he = np.loadtxt(data_dir + "extras/morphology_to_he.txt", delimiter=',')
-T = morphology_to_he @ stage_to_morph  # or just use T1 if only one matrix
-
-# Extract scaling from transformation matrix
-scale_x = np.linalg.norm(T[0, :2])
-scale_y = np.linalg.norm(T[1, :2])
-microns_per_pixel_x = 1 / scale_x
-microns_per_pixel_y = 1 / scale_y
-microns_per_pixel = (microns_per_pixel_x + microns_per_pixel_y) / 2
-
-print(f"Microns per pixel (x): {microns_per_pixel_x:.4f}")
-print(f"Microns per pixel (y): {microns_per_pixel_y:.4f}")
-print(f"Average microns per pixel: {microns_per_pixel:.4f}")
-'''
 
 ## read cnts data, locs data, and h&e image
 cnts, locs = read_gene_expression(data_dir, method, size, inimage=True)  ## FOR HE-RAW.JPG

@@ -18,7 +18,7 @@ from features.registry import ENCODERS, SLIDE_UM_PER_PX, check, seen_um_per_px, 
 from features.tiling import extract, md5, mean_rgb, tiles
 
 Image.MAX_IMAGE_PIXELS = None
-UNI_CKPT_DEFAULT = ENCODERS['uni']['weights_dir'] + '/'     # scripts/weights/uni/
+UNI_CKPT_DEFAULT = ENCODERS['uni']['weights_dir'] + '/'     # weights/uni/
 
 
 def _resolve(kwargs):

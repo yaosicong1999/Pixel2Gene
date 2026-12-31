@@ -43,19 +43,30 @@ def lsf(path):
 
 
 def timev(path):
-    t = open(path, errors='replace').read()
-    u = [float(x) for x in re.findall(r'User time \(seconds\): ([\d.]+)', t)]
-    s = [float(x) for x in re.findall(r'System time \(seconds\): ([\d.]+)', t)]
-    r = [int(x) for x in re.findall(r'Maximum resident set size \(kbytes\): (\d+)', t)]
-    if not u:
-        return None
+    """One log can hold several runs of the step (run_with_metrics.sh appends): times are the mean per run, RAM the
+    maximum. Failed runs are left out when at least one run succeeded."""
     def el(x):
         p = [float(v) for v in x.split(':')]
         return sum(v * 60 ** i for i, v in enumerate(reversed(p)))
-    e = [el(x) for x in re.findall(r'Elapsed \(wall clock\) time \(h:mm:ss or m:ss\): ([\d:.]+)', t)]
-    st = re.findall(r'Exit status: (\d+)', t)
-    return dict(source='time_v', ok=bool(st) and st[-1] == '0', cpu_min=(sum(u) + sum(s)) / 60,
-                ram_gib=max(r) / 2**20 if r else None, wall_min=sum(e) / 60 if e else None, host=None)
+    runs = []
+    for b in re.split(r'(?=^\s*Command being timed:)', open(path, errors='replace').read(), flags=re.M):
+        g = lambda pat: re.search(pat, b)
+        u, s = g(r'User time \(seconds\): ([\d.]+)'), g(r'System time \(seconds\): ([\d.]+)')
+        if not (u and s):
+            continue
+        r = g(r'Maximum resident set size \(kbytes\): (\d+)')
+        e = g(r'Elapsed \(wall clock\) time \(h:mm:ss or m:ss\): ([\d:.]+)')
+        st = g(r'Exit status: (\d+)')
+        runs.append(dict(ok=bool(st) and st[1] == '0', cpu=(float(u[1]) + float(s[1])) / 60,
+                         ram=int(r[1]) / 2**20 if r else None, wall=el(e[1]) / 60 if e else None))
+    if not runs:
+        return None
+    ok = runs[-1]['ok']
+    runs = [r for r in runs if r['ok']] or runs
+    ram = [r['ram'] for r in runs if r['ram'] is not None]
+    wall = [r['wall'] for r in runs if r['wall'] is not None]
+    return dict(source='time_v', ok=ok, n_runs=len(runs), cpu_min=sum(r['cpu'] for r in runs) / len(runs),
+                ram_gib=max(ram) if ram else None, wall_min=sum(wall) / len(wall) if wall else None, host=None)
 
 
 def gpu(path):

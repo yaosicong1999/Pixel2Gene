@@ -2,7 +2,7 @@
 # Cross-sample predictions vs a constant map, a histology-cluster predictor and the in-sample reference
 # One LSF job per pair (pairs.tsv), then one summary job.
 #   conda activate pixel2gene_r2_openblas
-#   bash downstream/cross_sample_cosine/run_cross_baselines.sh                 [ONLY="<label> ..."] [TEST=20]
+#   bash paper/cross_sample/run_cross_baselines.sh                 [ONLY="<label> ..."] [TEST=20]
 # TEST=N scores only the first N genes into ${OUT}_test/ (a quick end-to-end check).
 # Output: data_revision2/downstream/cross_sample_cosine/baselines/{pairs/<label>/,summary.tsv,check.tsv,scope.tsv}
 set -euo pipefail

@@ -1,9 +1,9 @@
 #!/bin/bash
 # baselines/run_baselines.sh: the evaluation baselines of one dataset, on this node (CPU), one output folder per
 # method and setting (baselines/README.md).
-#   CONFIG=<config> PREP=<preprocessed folder> bash baselines/run_baselines.sh
-#   METHODS=gaussian bash baselines/run_baselines.sh
-#   METHODS=sprod SPROD_GENES_FILE=<genes.txt> bash baselines/run_baselines.sh     (not in the default METHODS: about a day)
+#   CONFIG=<config> PREP=<preprocessed folder> bash paper/baselines/run_baselines.sh
+#   METHODS=gaussian bash paper/baselines/run_baselines.sh
+#   METHODS=sprod SPROD_GENES_FILE=<genes.txt> bash paper/baselines/run_baselines.sh     (not in the default METHODS: about a day)
 # Needs:    CONFIG as for demo/ (INPUT: the downsampled cnts.parquet and locs.tsv); PREP: a folder where
 #           demo/preprocess.sh has finished (locs and tissue masks, HIPT features, gene list).
 # Produces: OUT_ROOT/run_gaussian_<8 x sigma>um/, run_spatialknn_k<k>/, run_histknn_k<k>/, run_constant/, each with
@@ -12,7 +12,7 @@
 #           sprod: OUT_ROOT/run_sprod/ in the same format; Sprod's own files stay in SPROD_WORK (input/, output/).
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-CONFIG=${CONFIG:-${ROOT}/demo/config.sh}
+CONFIG=${CONFIG:-${ROOT}/../demo/config.sh}
 source "${CONFIG}"
 PREP=${PREP:-${S}}                                     # preprocessed folder (default: the config's work folder)
 PREP=${PREP%/}/
@@ -36,7 +36,7 @@ SPROD_WORK=${SPROD_WORK:-${OUT_ROOT}sprod_work/}        # sprod: its input and o
 SPROD_REPO=${SPROD_REPO:-/project/pixel2gene/SPROD}     # sprod: the repository (commit d3c117c)
 SPROD_ENV=${SPROD_ENV:-sprod}                           # sprod: its conda env
 set +u; source "${CONDA_SH}"; conda activate "${CONDA_ENV}"; set -u
-set -a; source "${ROOT}/core/repro_config.sh"; set +a
+set -a; source "${ROOT}/../core/repro_config.sh"; set +a
 export OMP_NUM_THREADS=${P2G_THREADS} OPENBLAS_NUM_THREADS=${P2G_THREADS} MKL_NUM_THREADS=${P2G_THREADS} NUMEXPR_NUM_THREADS=${P2G_THREADS}
 export PYTHONHASHSEED MPLBACKEND=Agg
 cd "${ROOT}/baselines"
@@ -50,11 +50,11 @@ elif [ -n "${N_PRED_HEG}${N_PRED_HVG}" ]; then
     sel="${OUT_ROOT}baselines_genes/selection/gene-names-heg${N_PRED_HEG:-0}-hvg${N_PRED_HVG:-0}.txt"
     if [ ! -f "${sel}" ]; then
         mkdir -p "${OUT_ROOT}baselines_genes/selection"
-        python "${ROOT}/core/preprocess_select_genes.py" "${INPUT}" --n_heg "${N_PRED_HEG:-0}" --n_hvg "${N_PRED_HVG:-0}" --out "${sel}"
+        python "${ROOT}/../core/preprocess_select_genes.py" "${INPUT}" --n_heg "${N_PRED_HEG:-0}" --n_hvg "${N_PRED_HVG:-0}" --out "${sel}"
     fi
     REQ=(--requested "${sel}")
 fi
-python "${ROOT}/core/select_gene_set.py" --above "${PREP}gene-names.txt" "${REQ[@]}" --max_genes "${MAX_PRED_GENES}" --label "predicted genes" --out "${GENES}"
+python "${ROOT}/../core/select_gene_set.py" --above "${PREP}gene-names.txt" "${REQ[@]}" --max_genes "${MAX_PRED_GENES}" --label "predicted genes" --out "${GENES}"
 
 for m in ${METHODS}; do
     todo=""
