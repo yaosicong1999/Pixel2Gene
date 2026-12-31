@@ -59,6 +59,8 @@ queues and host in `demo/config.sh` first.
 
 ## Data source
 
-CRC-P2 is a public 10x Genomics Visium HD dataset (see Data Availability in the manuscript), licensed CC BY 4.0. Changes made
-here: counts binned at 8 µm, image rescaled to 0.5 µm per pixel, and for `inputs/` the counts downsampled
-(`paper/simulation/downsampling.py`).
+CRC-P2 is sample P2 CRC of the [Visium HD human colorectal cancer dataset](https://www.10xgenomics.com/platforms/visium/product-family/dataset-human-crc)
+of 10x Genomics, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and described in "High-definition spatial
+transcriptomic profiling of immune cell populations in colorectal cancer", Nature Genetics 2025
+(https://doi.org/10.1038/s41588-025-02193-3). Changes made here: counts at 8 µm bins in our input format, image rescaled to
+0.5 µm per pixel, and for `inputs/` the counts downsampled (`paper/simulation/downsampling.py`).
